@@ -1,0 +1,512 @@
+{
+  "baseline_records": [
+    {
+      "index": 1,
+      "filename": "cccd_1794065827308_499751437511627297_2033087232165695992_92fc676cee88d3ce437f279ffe5d5292_jpg.rf.7c0da48b7a939837899935913f21c01b.jpg",
+      "tuning": false,
+      "latencies": {
+        "pose_ms": 264.9812698364258,
+        "rect_ms": 11.999368667602539,
+        "orient_ms": 6612.93625831604,
+        "ocr_ms": 96820.33729553223,
+        "total_ms": 103724.25436973572
+      },
+      "fields": {
+        "full_name": {
+          "pred": "VŨ NGOC BẢO",
+          "gt": "VŨ NGỌC BẢO",
+          "cer": 0.0909,
+          "wer": 0.3333,
+          "em": false
+        },
+        "place_of_origin": {
+          "pred": "Sez Quoc tch / Nalontny Nam Chinn Nam Hải Dương",
+          "gt": "Nam Chính, Nam Sách, Hải Dương",
+          "cer": 0.9667,
+          "wer": 1.1667,
+          "em": false
+        },
+        "residence": {
+          "pred": "Plnce @f residorico Thón Bich Đông, Nam Chinh, Nam Sách, Hảí Dương",
+          "gt": "Thôn Bích Đông, Nam Chính, Nam Sách, Hải Dương",
+          "cer": 0.5217,
+          "wer": 0.7778,
+          "em": false
+        }
+      }
+    },
+    {
+      "index": 2,
+      "filename": "cccd_1794065827484_499751437511627297_2033087232165695992_11c67524d6f55964cc9d8ca2f3f0e37b_jpg.rf.7c4f6e46a7d73064756755c2c150d8ed.jpg",
+      "tuning": false,
+      "latencies": {
+        "pose_ms": 297.40214347839355,
+        "rect_ms": 9.711265563964844,
+        "orient_ms": 2384.932041168213,
+        "ocr_ms": 111718.92857551575,
+        "total_ms": 114419.5487499237
+      },
+      "fields": {
+        "full_name": {
+          "pred": "VŨ NGOC BẢO",
+          "gt": "VŨ NGỌC BẢO",
+          "cer": 0.0909,
+          "wer": 0.3333,
+          "em": false
+        },
+        "place_of_origin": {
+          "pred": "ỷiarnuchinh; Nam Sẩch Hải Dương",
+          "gt": "Nam Chính, Nam Sách, Hải Dương",
+          "cer": 0.3333,
+          "wer": 0.5,
+          "em": false
+        },
+        "residence": {
+          "pred": "olresidence Thôn Bich Đông, Nam Chinh, Nam Sảch; Hảỉ Dương",
+          "gt": "Thôn Bích Đông, Nam Chính, Nam Sách, Hải Dương",
+          "cer": 0.3696,
+          "wer": 0.5556,
+          "em": false
+        }
+      }
+    },
+    {
+      "index": 3,
+      "filename": "cccd_1794065827572_499751437511627297_2033087232165695992_ffd2de2350e51f61744ef1ff9c530a1d_jpg.rf.944c755c8d97e043ec52380ff9f88097.jpg",
+      "tuning": true,
+      "latencies": {
+        "pose_ms": 777.4996757507324,
+        "rect_ms": 20.788192749023438,
+        "orient_ms": 13566.185712814331,
+        "ocr_ms": 76160.34603118896,
+        "total_ms": 90540.780544281
+      },
+      "fields": {
+        "full_name": {
+          "pred": "VŨ NGOC BẢO",
+          "gt": "VŨ NGỌC BẢO",
+          "cer": 0.0909,
+          "wer": 0.3333,
+          "em": false
+        },
+        "place_of_origin": {
+          "pred": "angin Nam Chinh, Nam Sách, Hảỉ Dương",
+          "gt": "Nam Chính, Nam Sách, Hải Dương",
+          "cer": 0.2667,
+          "wer": 0.5,
+          "em": false
+        },
+        "residence": {
+          "pred": "o residerica Thon Bich Đông, Nam Chinh, Nam Sách; Hải Duơng",
+          "gt": "Thôn Bích Đông, Nam Chính, Nam Sách, Hải Dương",
+          "cer": 0.3913,
+          "wer": 0.7778,
+          "em": false
+        }
+      }
+    },
+    {
+      "index": 4,
+      "filename": "cccd_1794065827707_499751437511627297_2033087232165695992_7fa6442cc63afc365618208b09673ba9_jpg.rf.2c650bae8569f890355b4f5a9988ecf2.jpg",
+      "tuning": false,
+      "latencies": {
+        "pose_ms": 197.08561897277832,
+        "rect_ms": 8.891105651855469,
+        "orient_ms": 2061.762809753418,
+        "ocr_ms": 63433.4282875061,
+        "total_ms": 65705.7888507843
+      },
+      "fields": {
+        "full_name": {
+          "pred": "VŨ NGOC BẢO",
+          "gt": "VŨ NGỌC BẢO",
+          "cer": 0.0909,
+          "wer": 0.3333,
+          "em": false
+        },
+        "place_of_origin": {
+          "pred": "Ram Chinh Nam Sach Hải Duang",
+          "gt": "Nam Chính, Nam Sách, Hải Dương",
+          "cer": 0.2333,
+          "wer": 0.6667,
+          "em": false
+        },
+        "residence": {
+          "pred": "Thón Bich Đông, Nam Chinn Nam Sách Hải Duong",
+          "gt": "Thôn Bích Đông, Nam Chính, Nam Sách, Hải Dương",
+          "cer": 0.1739,
+          "wer": 0.5556,
+          "em": false
+        }
+      }
+    },
+    {
+      "index": 5,
+      "filename": "cccd_1794065827881_499751437511627297_2033087232165695992_6f49e6cfcd359cda3056d191a19594f8_jpg.rf.b4c5a07b2b7e9f1ed3edaf6a4702560c.jpg",
+      "tuning": false,
+      "latencies": {
+        "pose_ms": 122.22051620483398,
+        "rect_ms": 7.050275802612305,
+        "orient_ms": 3066.742181777954,
+        "ocr_ms": 75035.43424606323,
+        "total_ms": 78235.90850830078
+      },
+      "fields": {
+        "full_name": {
+          "pred": "VU NGOC BẢO",
+          "gt": "VŨ NGỌC BẢO",
+          "cer": 0.1818,
+          "wer": 0.6667,
+          "em": false
+        },
+        "place_of_origin": {
+          "pred": "Namn Chinn Nam (ho do Sach Hal Duorg",
+          "gt": "Nam Chính, Nam Sách, Hải Dương",
+          "cer": 0.6,
+          "wer": 1.1667,
+          "em": false
+        },
+        "residence": {
+          "pred": "Noi {hrong Iru/becec Thòn Bich Đóng, 09' Nam Chinh Nam Sach; Ha Ducng",
+          "gt": "Thôn Bích Đông, Nam Chính, Nam Sách, Hải Dương",
+          "cer": 0.7826,
+          "wer": 1.2222,
+          "em": false
+        }
+      }
+    },
+    {
+      "index": 6,
+      "filename": "cccd_1794065827926_499751437511627297_2033087232165695992_caf8520c3b69dd33f234126f2ca2d2ad_jpg.rf.d3ac79a905dcbc1bef465b3899e37347.jpg",
+      "tuning": false,
+      "latencies": {
+        "pose_ms": 280.14206886291504,
+        "rect_ms": 7.138729095458984,
+        "orient_ms": 3852.2818088531494,
+        "ocr_ms": 69661.36240959167,
+        "total_ms": 73809.67807769775
+      },
+      "fields": {
+        "full_name": {
+          "pred": "VÚ NGỌC BẢO",
+          "gt": "VŨ NGỌC BẢO",
+          "cer": 0.0909,
+          "wer": 0.3333,
+          "em": false
+        },
+        "place_of_origin": {
+          "pred": "Sach, Hải Dương",
+          "gt": "Nam Chính, Nam Sách, Hải Dương",
+          "cer": 0.5333,
+          "wer": 0.6667,
+          "em": false
+        },
+        "residence": {
+          "pred": "Nam Chinh; Thôn Bich Đông, Sách; Hải Dương, lam",
+          "gt": "Thôn Bích Đông, Nam Chính, Nam Sách, Hải Dương",
+          "cer": 0.6739,
+          "wer": 1.0,
+          "em": false
+        }
+      }
+    },
+    {
+      "index": 7,
+      "filename": "cccd_1794065837794_499751437511627297_2033087232165695992_9442c4ad8778e8daf28fc207016a647d_jpg.rf.e8456da25b05eaac64f492e054cb4751.jpg",
+      "tuning": false,
+      "latencies": {
+        "pose_ms": 244.05884742736816,
+        "rect_ms": 11.484861373901367,
+        "orient_ms": 4663.561582565308,
+        "ocr_ms": 120964.59317207336,
+        "total_ms": 125892.80772209167
+      },
+      "fields": {
+        "full_name": {
+          "pred": "VŨ NGOC BẢO",
+          "gt": "VŨ NGỌC BẢO",
+          "cer": 0.0909,
+          "wer": 0.3333,
+          "em": false
+        },
+        "place_of_origin": {
+          "pred": "Ruamuzhinh Nam Sảch; Hảỉ Dưong",
+          "gt": "Nam Chính, Nam Sách, Hải Dương",
+          "cer": 0.3333,
+          "wer": 0.8333,
+          "em": false
+        },
+        "residence": {
+          "pred": "ưú Thôn Bich Đông, Nam Chinh, Nam Sảch; Hải Duong",
+          "gt": "Thôn Bích Đông, Nam Chính, Nam Sách, Hải Dương",
+          "cer": 0.1957,
+          "wer": 0.5556,
+          "em": false
+        }
+      }
+    },
+    {
+      "index": 8,
+      "filename": "cccd_1794065838105_499751437511627297_2033087232165695992_bb00b36d7ac204bd0bed3381e112f532_jpg.rf.b9d0e7cab3811294a8d3ee5877ab5d5e.jpg",
+      "tuning": false,
+      "latencies": {
+        "pose_ms": 460.47520637512207,
+        "rect_ms": 8.62741470336914,
+        "orient_ms": 2131.8836212158203,
+        "ocr_ms": 125183.42065811157,
+        "total_ms": 127794.40712928772
+      },
+      "fields": {
+        "full_name": {
+          "pred": "VŨ NGOC BẢO",
+          "gt": "VŨ NGỌC BẢO",
+          "cer": 0.0909,
+          "wer": 0.3333,
+          "em": false
+        },
+        "place_of_origin": {
+          "pred": "Pace u/ ongna Sach; Hải Duong",
+          "gt": "Nam Chính, Nam Sách, Hải Dương",
+          "cer": 0.5333,
+          "wer": 0.8333,
+          "em": false
+        },
+        "residence": {
+          "pred": "Ram Chinh; Nam residenca' Thôn Bỉch Đông, Hải Duang, Nam Chính; Nam Sach",
+          "gt": "Thôn Bích Đông, Nam Chính, Nam Sách, Hải Dương",
+          "cer": 1.0217,
+          "wer": 1.1111,
+          "em": false
+        }
+      }
+    },
+    {
+      "index": 9,
+      "filename": "cccd_1794065838239_499751437511627297_2033087232165695992_d506407c32f4c0e0dac1eaf257f63a17_jpg.rf.5dbe99b0d98646a52564fec673dd5b31.jpg",
+      "tuning": false,
+      "latencies": {
+        "pose_ms": 585.6668949127197,
+        "rect_ms": 12.01009750366211,
+        "orient_ms": 11362.448930740356,
+        "ocr_ms": 70756.74366950989,
+        "total_ms": 82725.13699531555
+      },
+      "fields": {
+        "full_name": {
+          "pred": "VŨ NGỌC BẢO",
+          "gt": "VŨ NGỌC BẢO",
+          "cer": 0.0,
+          "wer": 0.0,
+          "em": true
+        },
+        "place_of_origin": {
+          "pred": "Ruamuchinh; Nam Sách; Hải Dương",
+          "gt": "Nam Chính, Nam Sách, Hải Dương",
+          "cer": 0.2333,
+          "wer": 0.5,
+          "em": false
+        },
+        "residence": {
+          "pred": "Thôn Bịch Đông, Nam Chính, Nam Sách, Hải Dương",
+          "gt": "Thôn Bích Đông, Nam Chính, Nam Sách, Hải Dương",
+          "cer": 0.0217,
+          "wer": 0.1111,
+          "em": false
+        }
+      }
+    },
+    {
+      "index": 10,
+      "filename": "cccd_1794065838396_499751437511627297_2033087232165695992_f4f41acefc9e87c5f6386d4c69bb2a95_jpg.rf.34c31b478a93e31df89e67cbc4cb767d.jpg",
+      "tuning": false,
+      "latencies": {
+        "pose_ms": 203.65262031555176,
+        "rect_ms": 6.252288818359375,
+        "orient_ms": 2180.614948272705,
+        "ocr_ms": 66887.36867904663,
+        "total_ms": 69287.62245178223
+      },
+      "fields": {
+        "full_name": {
+          "pred": "VŨ NGOC BẢO",
+          "gt": "VŨ NGỌC BẢO",
+          "cer": 0.0909,
+          "wer": 0.3333,
+          "em": false
+        },
+        "place_of_origin": {
+          "pred": "Quo Raruchinh, Nam Sâch, Hảỉ Dương",
+          "gt": "Nam Chính, Nam Sách, Hải Dương",
+          "cer": 0.3667,
+          "wer": 0.6667,
+          "em": false
+        },
+        "residence": {
+          "pred": "sience Thôn Bich Đông, Nam Chinh, Nam Sách, Hảl Dương",
+          "gt": "Thôn Bích Đông, Nam Chính, Nam Sách, Hải Dương",
+          "cer": 0.2174,
+          "wer": 0.4444,
+          "em": false
+        }
+      }
+    },
+    {
+      "index": 11,
+      "filename": "cccd_1794065917851_499751437511627297_2033087232165695992_3af70631c0971f5aee292841cee7ae2c_jpg.rf.46d58984b190ea21fdbd2d2a5de1f335.jpg",
+      "tuning": false,
+      "latencies": {
+        "pose_ms": 205.97386360168457,
+        "rect_ms": 8.00776481628418,
+        "orient_ms": 1695.133924484253,
+        "ocr_ms": 59572.15452194214,
+        "total_ms": 61491.294622421265
+      },
+      "fields": {
+        "full_name": {
+          "pred": "VŨ NGOC BẢO",
+          "gt": "VŨ NGỌC BẢO",
+          "cer": 0.0909,
+          "wer": 0.3333,
+          "em": false
+        },
+        "place_of_origin": {
+          "pred": "Vỉêt Nam o ongin hine",
+          "gt": "Nam Chính, Nam Sách, Hải Dương",
+          "cer": 0.7667,
+          "wer": 0.8333,
+          "em": false
+        },
+        "residence": {
+          "pred": "Thôn Bich Đông, Nam Chinh Nam Sách Kai",
+          "gt": "Thôn Bích Đông, Nam Chính, Nam Sách, Hải Dương",
+          "cer": 0.2609,
+          "wer": 0.5556,
+          "em": false
+        }
+      }
+    },
+    {
+      "index": 12,
+      "filename": "cccd_1794065920167_499751437511627297_2033087232165695992_4e13183d327ff72dcd9f505fb33ce3f2_jpg.rf.7033e70626c60a513a4f8605f0bea854.jpg",
+      "tuning": false,
+      "latencies": {
+        "pose_ms": 187.8955364227295,
+        "rect_ms": 7.002115249633789,
+        "orient_ms": 3593.8425064086914,
+        "ocr_ms": 72738.35802078247,
+        "total_ms": 76535.09259223938
+      },
+      "fields": {
+        "full_name": {
+          "pred": "VŨ NGOC BẢO",
+          "gt": "VŨ NGỌC BẢO",
+          "cer": 0.0909,
+          "wer": 0.3333,
+          "em": false
+        },
+        "place_of_origin": {
+          "pred": "Ram Chinh; Nam Sách; Hải Dương",
+          "gt": "Nam Chính, Nam Sách, Hải Dương",
+          "cer": 0.1333,
+          "wer": 0.5,
+          "em": false
+        },
+        "residence": {
+          "pred": "(u Thôn Bịch Đông, Nam Chinn, Nam Sách, Hải Dương",
+          "gt": "Thôn Bích Đông, Nam Chính, Nam Sách, Hải Dương",
+          "cer": 0.1304,
+          "wer": 0.3333,
+          "em": false
+        }
+      }
+    },
+    {
+      "index": 13,
+      "filename": "cccd_1794065920531_499751437511627297_2033087232165695992_a88553f2994a36bcf2e64725e3d1b250_jpg.rf.7af653c5e201ae597abf9dcd30752f50.jpg",
+      "tuning": false,
+      "latencies": {
+        "pose_ms": 204.1339874267578,
+        "rect_ms": 7.998466491699219,
+        "orient_ms": 5298.487186431885,
+        "ocr_ms": 50250.519037246704,
+        "total_ms": 55770.16067504883
+      },
+      "fields": {
+        "full_name": {
+          "pred": "VŨ NGOC BẢO",
+          "gt": "VŨ NGỌC BẢO",
+          "cer": 0.0909,
+          "wer": 0.3333,
+          "em": false
+        },
+        "place_of_origin": {
+          "pred": "Flacr clongin Nam Chinh, Nam Sảch, Hải Dưang",
+          "gt": "Nam Chính, Nam Sách, Hải Dương",
+          "cer": 0.5667,
+          "wer": 0.8333,
+          "em": false
+        },
+        "residence": {
+          "pred": "Thón Bich Đông, 31 Nam Chinh, Nam Sách; Hải Dương",
+          "gt": "Thôn Bích Đông, Nam Chính, Nam Sách, Hải Dương",
+          "cer": 0.1522,
+          "wer": 0.5556,
+          "em": false
+        }
+      }
+    },
+    {
+      "index": 14,
+      "filename": "cccd_1794065922502_499751437511627297_2033087232165695992_20ada15ae345e676eee938d25a7167d2_jpg.rf.97704414696b05113d631b4f1cdb6600.jpg",
+      "tuning": false,
+      "latencies": {
+        "pose_ms": 198.41527938842773,
+        "rect_ms": 4.999637603759766,
+        "orient_ms": 2358.5524559020996,
+        "ocr_ms": 44711.66014671326,
+        "total_ms": 47280.6282043457
+      },
+      "fields": {
+        "full_name": {
+          "pred": "VŨ NGOC BAO",
+          "gt": "VŨ NGỌC BẢO",
+          "cer": 0.1818,
+          "wer": 0.6667,
+          "em": false
+        },
+        "place_of_origin": {
+          "pred": "crongnn Nam Chinh, Nam Sảcn, Ha Duorg",
+          "gt": "Nam Chính, Nam Sách, Hải Dương",
+          "cer": 0.5333,
+          "wer": 0.8333,
+          "em": false
+        },
+        "residence": {
+          "pred": "hôn Bc Sorg, Nam Chính, Nam Sacn Hải Duorg",
+          "gt": "Thôn Bích Đông, Nam Chính, Nam Sách, Hải Dương",
+          "cer": 0.2609,
+          "wer": 0.5556,
+          "em": false
+        }
+      }
+    }
+  ],
+  "stats": {
+    "full_name": {
+      "em": 1,
+      "mean_cer": 0.09739285714285714,
+      "mean_wer": 0.35712142857142853
+    },
+    "place_of_origin": {
+      "em": 0,
+      "mean_cer": 0.45713571428571426,
+      "mean_wer": 0.75
+    },
+    "residence": {
+      "em": 0,
+      "mean_cer": 0.3695642857142857,
+      "mean_wer": 0.6508071428571428
+    }
+  },
+  "mean_latency_ms": 83800.9363923754
+}

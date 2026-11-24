@@ -414,5 +414,46 @@ class TestFastAPIPoseIntegration(unittest.TestCase):
             self.assertEqual(data["error_code"], "NO_DOCUMENT_DETECTED")
 
 
+class TestPoseRectifiedFallback(unittest.TestCase):
+    """Kiểm thử cơ chế Pose-Rectified OCR Fallback khi yolo_crop=None (Phase 7)."""
+
+    @patch("services.adaptive_extractor._extract_single_pose_fallback_field")
+    def test_18_adaptive_extractor_fallback_when_yolo_crop_none(self, mock_fallback):
+        """18. Accurate mode kích hoạt Pose-Rectified fallback khi yolo_crop=None."""
+        from services.adaptive_extractor import extract_adaptive_pipeline_e
+
+        mock_fallback.return_value = "A1"
+        dummy_rect = np.ones((540, 856, 3), dtype=np.uint8) * 128
+
+        # Chạy extract_adaptive_pipeline_e với yolo_crop=None
+        mock_fields = (
+            {
+                "license_number": "123456789012",
+                "full_name": "NGUYEN VAN A",
+                "date_of_birth": "01/01/1990",
+                "nationality": "Việt Nam",
+                "address": "Ha Noi, Viet Nam",
+                "license_class": None,
+                "expiry": "Không thời hạn",
+            },
+            {},
+            {},
+        )
+        with patch("services.adaptive_extractor.extract_calibrated_gplx_fields_with_metadata", return_value=mock_fields, create=True), \
+             patch("services.adaptive_extractor.extract_calibrated_gplx_fields_with_raw", return_value=mock_fields[:2]):
+            res = extract_adaptive_pipeline_e(
+                rectified_image=dummy_rect,
+                yolo_crop=None,
+                card_type="gplx",
+                mode="accurate",
+            )
+
+            self.assertEqual(res.fields["license_class"], "A1")
+            self.assertTrue(res.valid_flags["license_class"])
+            self.assertEqual(res.fallback_sources["license_class"], "pose_rectified_fallback")
+            self.assertEqual(res.successful_fallbacks, 1)
+            mock_fallback.assert_called_once_with(dummy_rect, "gplx", "license_class")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -32,6 +32,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
+import cv2
 import numpy as np
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
@@ -86,14 +87,29 @@ def validate_pose_checkpoint(checkpoint_path: Path) -> tuple[bool, str | None, d
     if len(names_dict) != 2:
         return False, f"Số lượng class không đúng: kỳ vọng 2 classes, nhận được {len(names_dict)}: {names_dict}.", meta
 
-    # 3. Chạy suy luận thử trên ảnh giả lập (Dummy inference)
-    logger.info("Đang chạy suy luận thử nghiệm trên ảnh giả lập (600x800x3)...")
-    dummy_img = np.ones((600, 800, 3), dtype=np.uint8) * 128
-    # Vẽ 1 hình chữ nhật giả lập thẻ để mô hình có thể dự đoán
-    cv2.rectangle(dummy_img, (100, 100), (700, 500), (200, 200, 200), -1)
+    # 3. Kiểm tra kpt_shape
+    kpt_shape = getattr(getattr(model, "model", None), "kpt_shape", None)
+    meta["kpt_shape"] = kpt_shape
+    if kpt_shape is not None and len(kpt_shape) >= 1 and kpt_shape[0] != 4:
+        return False, f"Cấu hình keypoints không hợp lệ: kỳ vọng 4 keypoints, nhận được {kpt_shape}.", meta
+
+    # 4. Chạy suy luận thử trên ảnh thực tế (hoặc dummy nếu không có)
+    test_img = None
+    test_dir = Path("cccd-reader-api-main/datasets/document_pose/images/test")
+    if test_dir.exists():
+        test_images = list(test_dir.glob("*.jpg")) + list(test_dir.glob("*.png"))
+        if test_images:
+            test_img = cv2.imread(str(test_images[0]))
+
+    if test_img is None:
+        logger.info("Chạy suy luận thử nghiệm trên ảnh giả lập (600x800x3)...")
+        test_img = np.ones((600, 800, 3), dtype=np.uint8) * 128
+        cv2.rectangle(test_img, (100, 100), (700, 500), (200, 200, 200), -1)
+    else:
+        logger.info("Đang chạy suy luận thử nghiệm trên ảnh test thực tế...")
 
     try:
-        results = model.predict(source=dummy_img, conf=0.1, device="cpu", verbose=False)
+        results = model.predict(source=test_img, conf=0.1, device="cpu", verbose=False)
         if not results:
             return False, "Suy luận thử nghiệm không trả về kết quả nào.", meta
         res = results[0]

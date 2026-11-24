@@ -3,7 +3,7 @@
   "name": "vietnamese_document_pose_dataset",
   "description": "Dataset configuration and scaffold for 4-corner keypoint detection on Vietnamese CCCD and GPLX cards using YOLOv8-Pose with Roboflow compatibility",
   "updated_at": "2026-11-19T12:40:00Z",
-  "status": "scaffold_roboflow_compatible",
+  "status": "dataset_ready",
   "classes": {
     "0": "cccd",
     "1": "gplx"
@@ -34,21 +34,29 @@
       "legacy_alias": "bottom_left"
     }
   ],
-  "kpt_shape": [4, 3],
-  "flip_idx": [1, 0, 3, 2],
+  "kpt_shape": [
+    4,
+    3
+  ],
+  "flip_idx": [
+    1,
+    0,
+    3,
+    2
+  ],
   "splits": {
     "train": {
-      "images_count": 0,
-      "labels_count": 0
+      "images_count": 301,
+      "labels_count": 301
     },
     "val": {
-      "images_count": 0,
-      "labels_count": 0
+      "images_count": 83,
+      "labels_count": 83
     },
     "test": {
-      "images_count": 0,
-      "labels_count": 0
+      "images_count": 45,
+      "labels_count": 45
     }
   },
-  "notes": "Fully synchronized with Roboflow Keypoint Specification (point_up_left, point_up_right, point_bottom_right, point_bottom_left). Awaiting real annotated keypoint data."
+  "notes": "22 anomalous samples quarantined. Active dataset clean: 429 samples (301 train, 83 val, 45 test) with 100% valid geometry."
 }

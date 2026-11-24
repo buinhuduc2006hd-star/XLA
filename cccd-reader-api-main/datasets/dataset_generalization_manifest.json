@@ -1,0 +1,99 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "XLA Dataset Generalization & OCR Benchmark Manifest",
+  "version": "1.0.0",
+  "created_at": "2026-11-20T14:20:00+07:00",
+  "description": "Đặc tả chuẩn thu thập dữ liệu mới, phân chia tập đánh giá độc lập (Zero cross-session/identity leakage), và quy chuẩn kiểm định OCR đa điều kiện cho XLA.",
+  "data_leakage_audit_current_repo": {
+    "summary": "Toàn bộ dữ liệu train/val/test hiện có trên repository XLA chỉ xuất phát từ 2 phôi thẻ vật lý của 1 công dân.",
+    "physical_documents": {
+      "cccd": {
+        "unique_physical_identities": 1,
+        "video_sessions": 1,
+        "total_images": 140,
+        "leakage_status": "HIGH_INTRA_IDENTITY_LEAKAGE",
+        "description": "Tất cả 140 ảnh CCCD là frames cắt từ 1 video stream duy nhất của cùng 1 thẻ CCCD gắn chip."
+      },
+      "gplx": {
+        "unique_physical_identities": 1,
+        "video_sessions": 2,
+        "total_images": 311,
+        "leakage_status": "HIGH_INTRA_IDENTITY_LEAKAGE",
+        "description": "Tất cả 311 ảnh GPLX là frames cắt từ 2 video stream của cùng 1 phôi thẻ GPLX hạng A1."
+      }
+    },
+    "scientific_implication": "Các chỉ số đo lường Exact Match trên tập test hiện tại phản ánh tính bất biến trước góc chụp/nhiễu/ánh sáng của cùng 1 phôi thẻ, KHÔNG chứng minh được khả năng tổng quát hóa trên người dùng khác hoặc phôi thẻ khác."
+  },
+  "collection_protocol_requirements": {
+    "target_sample_size": {
+      "cccd": {
+        "min_unique_identities": 15,
+        "target_unique_identities": 25,
+        "images_per_identity": 4
+      },
+      "gplx": {
+        "min_unique_identities": 15,
+        "target_unique_identities": 25,
+        "images_per_identity": 4
+      }
+    },
+    "capture_conditions": [
+      {
+        "condition_id": "C1_FRONTAL_STANDARD",
+        "name": "Chụp thẳng đứng, ánh sáng chuẩn",
+        "description": "Camera vuông góc 90 độ, khoảng cách 20-35cm, ánh sáng tự nhiên hoặc đèn tán xạ đều, không bóng đổ.",
+        "target_percentage": 25
+      },
+      {
+        "condition_id": "C2_TILT_PERSPECTIVE",
+        "name": "Nghiêng góc phối cảnh",
+        "description": "Góc nghiêng pitch/roll/yaw từ 15° đến 30°, mô phỏng người dùng cầm chụp nghiêng trên bàn.",
+        "target_percentage": 25
+      },
+      {
+        "condition_id": "C3_GLARE_SHADOW",
+        "name": "Chói sáng và bóng đổ không đều",
+        "description": "Ánh đèn phản chiếu trên bề mặt thẻ nhựa, hoặc bóng bàn tay/điện thoại che 1 phần vùng văn bản.",
+        "target_percentage": 25
+      },
+      {
+        "condition_id": "C4_COMPLEX_BACKGROUND",
+        "name": "Nền phức tạp và cầm tay",
+        "description": "Thẻ đặt trên mặt bàn vân gỗ, vải hoa văn, hoặc ngón tay cầm mép thẻ (không che keypoint/text).",
+        "target_percentage": 25
+      }
+    ],
+    "zero_leakage_rules": [
+      "Mỗi cá nhân / phôi thẻ chỉ thuộc DUY NHẤT một tập: HOẶC Train, HOẶC Dev, HOẶC Test.",
+      "Tuyệt đối không chia frames từ cùng một video session vào cả Train và Test.",
+      "Tập Independent Test Set phải được đóng băng (Frozen/Held-out) và chỉ chạy benchmark nghiệm thu cuối cùng."
+    ],
+    "privacy_and_security": [
+      "Tuân thủ nghiêm ngặt quy định bảo vệ dữ liệu cá nhân (Nghị định 13/2023/NĐ-CP).",
+      "Không commit ảnh thô hoặc Ground Truth chứa PII thật lên Git công khai.",
+      "Mọi log đánh giá và benchmark artifacts chỉ sử dụng hash/sample_id và masked text."
+    ]
+  },
+  "proposed_manifest_schema": {
+    "type": "object",
+    "properties": {
+      "sample_id": { "type": "string", "example": "CCCD_NEW_001_C1" },
+      "document_type": { "type": "string", "enum": ["cccd", "gplx"] },
+      "identity_hash": { "type": "string", "description": "SHA-256 hash của số thẻ để kiểm soát leakage mà không lộ PII" },
+      "condition_id": { "type": "string", "enum": ["C1_FRONTAL_STANDARD", "C2_TILT_PERSPECTIVE", "C3_GLARE_SHADOW", "C4_COMPLEX_BACKGROUND"] },
+      "image_path": { "type": "string" },
+      "image_sha256": { "type": "string" },
+      "keypoints": {
+        "type": "array",
+        "items": { "type": "number" },
+        "description": "[TL_x, TL_y, TR_x, TR_y, BR_x, BR_y, BL_x, BL_y] chuẩn hóa 0..1"
+      },
+      "split": { "type": "string", "enum": ["train", "dev", "test"] },
+      "ground_truth_fields": {
+        "type": "object",
+        "description": "Các trường chuẩn hóa theo ISO/IEC 7810 ID-1"
+      }
+    },
+    "required": ["sample_id", "document_type", "identity_hash", "condition_id", "split"]
+  }
+}

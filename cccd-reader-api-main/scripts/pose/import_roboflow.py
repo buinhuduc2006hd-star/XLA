@@ -297,24 +297,32 @@ def validate_and_convert_label(
     return True, "\n".join(out_lines), None
 
 
-def import_roboflow_zip(
-    zip_path: str | Path,
+def import_roboflow_dataset(
+    source_path: str | Path,
     target_pose_dir: str | Path = "datasets/document_pose",
+    prefix: str = "",
     force: bool = False,
     dry_run: bool = False,
 ) -> dict[str, Any]:
-    """Nhập dataset từ Roboflow Pose ZIP vào thư mục datasets/document_pose."""
-    resolved_zip = _resolve_candidate_path(zip_path)
-    if not resolved_zip.exists():
-        raise FileNotFoundError(f"Không tìm thấy file ZIP: {resolved_zip}")
+    """Nhập dataset từ Roboflow Pose (từ file ZIP hoặc thư mục nguồn) vào datasets/document_pose."""
+    resolved_source = _resolve_candidate_path(source_path)
+    if not resolved_source.exists():
+        raise FileNotFoundError(f"Không tìm thấy nguồn dữ liệu: {resolved_source}")
 
     target_dir = _resolve_candidate_path(target_pose_dir)
-    logger.info(f"Bắt đầu import từ: {resolved_zip}")
-    logger.info(f"Thư mục đích: {target_dir} (Dry-run: {dry_run}, Force: {force})")
+    is_zip = resolved_source.is_file() and resolved_source.suffix.lower() == ".zip"
+    is_dir = resolved_source.is_dir()
+
+    if not is_zip and not is_dir:
+        raise ValueError(f"Nguồn dữ liệu không phải file ZIP hoặc thư mục: {resolved_source}")
+
+    logger.info(f"Bắt đầu import từ: {resolved_source} ({'ZIP' if is_zip else 'DIRECTORY'})")
+    logger.info(f"Thư mục đích: {target_dir} (Prefix: '{prefix}', Dry-run: {dry_run}, Force: {force})")
 
     report: dict[str, Any] = {
-        "zip_path": str(resolved_zip),
+        "source_path": str(resolved_source),
         "target_dir": str(target_dir),
+        "prefix": prefix,
         "dry_run": dry_run,
         "splits_processed": {},
         "total_images": 0,
@@ -324,14 +332,19 @@ def import_roboflow_zip(
         "errors": [],
     }
 
-    with tempfile.TemporaryDirectory() as tmp_dir:
-        tmp_path = Path(tmp_dir)
-        logger.info(f"Giải nén file ZIP vào thư mục tạm: {tmp_path}")
-        with zipfile.ZipFile(resolved_zip, "r") as zf:
-            zf.extractall(tmp_path)
+    if is_zip:
+        tmp_ctx = tempfile.TemporaryDirectory()
+        working_root = Path(tmp_ctx.name)
+        logger.info(f"Giải nén file ZIP vào thư mục tạm: {working_root}")
+        with zipfile.ZipFile(resolved_source, "r") as zf:
+            zf.extractall(working_root)
+    else:
+        tmp_ctx = None
+        working_root = resolved_source
 
+    try:
         # 1. Đọc data.yaml
-        yaml_data = parse_data_yaml(tmp_path)
+        yaml_data = parse_data_yaml(working_root)
         class_remap = get_class_remap(yaml_data)
         keypoint_remap = get_keypoint_remap(yaml_data)
 
@@ -339,9 +352,9 @@ def import_roboflow_zip(
         report["keypoint_remap_applied"] = keypoint_remap
 
         # 2. Tìm các split
-        splits = find_dataset_splits(tmp_path)
+        splits = find_dataset_splits(working_root)
         if not splits:
-            raise ValueError(f"Không tìm thấy cấu trúc split train/val/test nào trong {resolved_zip}")
+            raise ValueError(f"Không tìm thấy cấu trúc split train/val/test nào trong {resolved_source}")
 
         logger.info(f"Tìm thấy các splits: {list(splits.keys())}")
 
@@ -357,7 +370,7 @@ def import_roboflow_zip(
                 target_img_dir.mkdir(parents=True, exist_ok=True)
                 target_lbl_dir.mkdir(parents=True, exist_ok=True)
 
-            img_files = [f for f in img_dir.iterdir() if f.is_file() and f.suffix.lower() in IMAGE_EXTS]
+            img_files = sorted([f for f in img_dir.iterdir() if f.is_file() and f.suffix.lower() in IMAGE_EXTS])
             split_stats = {"images_found": len(img_files), "images_copied": 0, "labels_copied": 0, "labels_invalid": 0}
 
             for img_file in img_files:
@@ -378,8 +391,12 @@ def import_roboflow_zip(
                     split_stats["labels_invalid"] += 1
                     continue
 
-                dst_img = target_img_dir / img_file.name
-                dst_lbl = target_lbl_dir / f"{stem}.txt"
+                # Áp dụng tiền tố filename nếu có
+                target_filename = f"{prefix}{img_file.name}" if prefix else img_file.name
+                target_lblname = f"{prefix}{stem}.txt" if prefix else f"{stem}.txt"
+
+                dst_img = target_img_dir / target_filename
+                dst_lbl = target_lbl_dir / target_lblname
 
                 if not force and dst_img.exists():
                     logger.debug(f"Ảnh {dst_img.name} đã tồn tại trong target, bỏ qua (không ghi đè).")
@@ -413,6 +430,36 @@ def import_roboflow_zip(
                 except Exception as e:
                     logger.warning(f"Không thể cập nhật dataset_manifest.json: {e}")
 
+    finally:
+        if tmp_ctx is not None:
+            tmp_ctx.cleanup()
+
+    logger.info("=== BÁO CÁO NHẬP DATASET ROBOFLOW ===")
+    logger.info(f"Tổng ảnh hợp lệ: {report['total_images']}")
+    logger.info(f"Tổng nhãn hợp lệ: {report['total_labels']}")
+    logger.info(f"Class remap applied: {report['class_remap_applied']}")
+    logger.info(f"Keypoint remap applied: {report['keypoint_remap_applied']}")
+    if report["errors"]:
+        logger.warning(f"Có {len(report['errors'])} cảnh báo / lỗi (xem chi tiết trong report).")
+
+    return report
+
+
+def import_roboflow_zip(
+    zip_path: str | Path,
+    target_pose_dir: str | Path = "datasets/document_pose",
+    force: bool = False,
+    dry_run: bool = False,
+) -> dict[str, Any]:
+    """Tương thích ngược: Nhập từ file ZIP bằng cách chuyển hướng sang import_roboflow_dataset."""
+    return import_roboflow_dataset(
+        source_path=zip_path,
+        target_pose_dir=target_pose_dir,
+        prefix="",
+        force=force,
+        dry_run=dry_run,
+    )
+
     logger.info("=== BÁO CÁO NHẬP DATASET ROBOFLOW ===")
     logger.info(f"Tổng ảnh hợp lệ: {report['total_images']}")
     logger.info(f"Tổng nhãn hợp lệ: {report['total_labels']}")
@@ -425,16 +472,21 @@ def import_roboflow_zip(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Nhập dataset Roboflow YOLOv8-Pose vào datasets/document_pose/")
-    parser.add_argument("--zip", required=True, help="Đường dẫn đến file ZIP từ Roboflow")
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--zip", help="Đường dẫn đến file ZIP từ Roboflow")
+    group.add_argument("--source-dir", help="Đường dẫn đến thư mục dataset từ Roboflow")
     parser.add_argument("--target", default="datasets/document_pose", help="Thư mục đích (mặc định datasets/document_pose)")
+    parser.add_argument("--prefix", default="", help="Tiền tố gắn vào tên file (ví dụ: 'cccd_' hoặc 'gplx_')")
     parser.add_argument("--force", action="store_true", help="Ghi đè file nếu đã tồn tại")
     parser.add_argument("--dry-run", action="store_true", help="Chỉ kiểm tra và xuất báo cáo, không ghi đĩa")
     args = parser.parse_args()
 
+    source = args.zip if args.zip else args.source_dir
     try:
-        report = import_roboflow_zip(
-            zip_path=args.zip,
+        report = import_roboflow_dataset(
+            source_path=source,
             target_pose_dir=args.target,
+            prefix=args.prefix,
             force=args.force,
             dry_run=args.dry_run,
         )

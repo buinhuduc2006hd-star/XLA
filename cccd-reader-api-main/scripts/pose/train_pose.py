@@ -109,13 +109,29 @@ def train_yolov8_pose(
     from ultralytics import YOLO
     model = YOLO(base_model)
 
+    # Đảm bảo trường 'path' trong cấu hình dataset là đường dẫn tuyệt đối chuẩn xác
+    import yaml
+    try:
+        with open(yaml_p, "r", encoding="utf-8") as f:
+            yaml_cfg = yaml.safe_load(f) or {}
+        # Cập nhật path thành đường dẫn tuyệt đối của thư mục chứa card_pose.yaml
+        yaml_cfg["path"] = str(ds_dir.resolve())
+        # Lưu vào file yaml cấu hình runtime
+        runtime_yaml_p = ds_dir / "_runtime_card_pose.yaml"
+        with open(runtime_yaml_p, "w", encoding="utf-8") as f:
+            yaml.dump(yaml_cfg, f, default_flow_style=False, sort_keys=False)
+        train_data_arg = str(runtime_yaml_p)
+    except Exception as e:
+        logger.warning(f"Không thể tạo runtime yaml tuyệt đối ({e}), dùng yaml gốc: {yaml_p}")
+        train_data_arg = str(yaml_p)
+
     # 4. Cấu hình siêu tham số
     # Với pose 4 góc thẻ ID-1:
     # - Hạn chế shear / perspective quá đà làm méo tứ giác
     # - Tăng cường mosaic, flip left-right, color jitter nhẹ
     logger.info(f"Bắt đầu huấn luyện: epochs={epochs}, batch={batch_size}, imgsz={imgsz}, patience={patience}, resume={resume}")
     train_results = model.train(
-        data=str(yaml_p),
+        data=train_data_arg,
         epochs=epochs,
         batch=batch_size,
         imgsz=imgsz,
@@ -129,14 +145,14 @@ def train_yolov8_pose(
         save_period=10,
         val=True,
         plots=True,
-        # Augmentation phù hợp với giấy tờ tùy thân
-        fliplr=0.5,
-        flipud=0.0,  # Không lật trên-dưới (thẻ có chiều chuẩn)
-        mosaic=1.0,
-        mixup=0.1,
-        degrees=15.0,  # Xoay nhẹ +/- 15 độ
-        shear=2.0,
-        perspective=0.0005,
+        # Augmentation phù hợp với giấy tờ tùy thân (Baseline: tắt fliplr và distortion mạnh)
+        fliplr=0.0,  # Tắt lật ngang ở baseline vì CCCD/GPLX chứa chữ và bố cục bất đối xứng
+        flipud=0.0,  # Tắt lật trên-dưới (thẻ có chiều chuẩn)
+        mosaic=0.5,  # Mosaic vừa phải
+        mixup=0.0,   # Tắt mixup tránh chồng lấn viền góc thẻ
+        degrees=10.0,  # Xoay nhẹ +/- 10 độ mô phỏng góc chụp thực tế
+        shear=0.0,   # Tắt shear bảo toàn góc vật lý thẻ
+        perspective=0.0,  # Không tự tạo méo phối cảnh nhân tạo quá mạnh
     )
 
     best_checkpoint = Path(project) / name / "weights" / "best.pt"

@@ -37,6 +37,7 @@ class FieldValue(BaseModel):
     clean: bool = Field(True, description="Trường dữ liệu đã được làm sạch, không còn nhãn song ngữ hoặc rác OCR")
     confidence: Optional[float] = Field(None, description="Độ tin cậy OCR của trường (nếu có)")
     source: str = Field("rectified", description="Nguồn trích xuất ('rectified', 'yolo_crop_fallback', 'unextracted')")
+    needs_review: bool = Field(False, description="Đánh dấu cần rà soát lại khi độ tin cậy thấp hoặc các candidate mâu thuẫn")
 
 
 class TimingInfo(BaseModel):

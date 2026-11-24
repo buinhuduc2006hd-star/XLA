@@ -21,6 +21,9 @@ cccd/
 GPLX/
 cccd.yolov8/
 gplx.yolov8/
+TRAINPOSECCCD.*/
+TRAINPOSEGPLX.*/
+*.yolov8/
 
 # YOLO & Training artifacts
 runs/
@@ -38,6 +41,9 @@ cccd-reader-api-main/datasets/document_pose/images/*/*
 cccd-reader-api-main/datasets/document_pose/labels/*/*
 cccd-reader-api-main/datasets/document_pose/labels/*.cache
 !cccd-reader-api-main/datasets/document_pose/labels/*/.gitkeep
+_runtime_card_pose.yaml
+cccd-reader-api-main/datasets/quarantine_pose/
+datasets/quarantine_pose/
 *.log
 CCCD_Reader.spec
 

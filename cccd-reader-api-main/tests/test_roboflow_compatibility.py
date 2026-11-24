@@ -140,8 +140,8 @@ class TestRoboflowKeypointCompatibility(unittest.TestCase):
 
         is_valid, msg = validate_card_keypoints(bowtie_corners, image_shape=(600, 1000))
         self.assertFalse(is_valid)
-        # Sẽ bị bắt bởi kiểm tra thứ tự vector hoặc không lồi
-        self.assertTrue(any(term in msg for term in ["non-convex", "counter-clockwise", "inverted", "Edge"]))
+        # Sẽ bị bắt bởi kiểm tra tứ giác không lồi (not convex / bow-tie)
+        self.assertTrue(any(term in msg for term in ["not convex", "bow-tie", "counter-clockwise", "inverted", "Edge"]))
 
     def test_06_roboflow_class_mapping(self):
         """7. Ánh xạ Class chuẩn CCCD -> 0, GPLX -> 1."""
@@ -234,16 +234,24 @@ keypoints:
             self.assertAlmostEqual(float(tokens[9]), 0.1, places=3)
 
     def test_09_validate_pose_dataset_on_scaffold(self):
-        """Kiểm định dataset scaffold rỗng bằng validate_pose_dataset."""
-        target_dir = Path("datasets/document_pose")
-        if not target_dir.exists():
-            target_dir = Path("cccd-reader-api-main/datasets/document_pose")
-        yaml_file = target_dir / "card_pose.yaml"
+        """Kiểm định hàm validate_dataset với thư mục scaffold rỗng."""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            scaffold_dir = Path(tmpdir) / "scaffold"
+            (scaffold_dir / "images" / "train").mkdir(parents=True)
+            (scaffold_dir / "images" / "val").mkdir(parents=True)
+            (scaffold_dir / "images" / "test").mkdir(parents=True)
+            (scaffold_dir / "labels" / "train").mkdir(parents=True)
+            (scaffold_dir / "labels" / "val").mkdir(parents=True)
+            (scaffold_dir / "labels" / "test").mkdir(parents=True)
 
-        summary = validate_dataset(dataset_dir=target_dir, yaml_path=yaml_file)
-        self.assertEqual(summary["total_images"], 0)
-        self.assertEqual(summary["total_invalid_labels"], 0)
-        self.assertEqual(len(summary["errors"]), 0)
+            yaml_file = scaffold_dir / "card_pose.yaml"
+            yaml_file.write_text("names: {0: cccd, 1: gplx}\nkpt_shape: [4, 3]\n", encoding="utf-8")
+
+            summary = validate_dataset(dataset_dir=scaffold_dir, yaml_path=yaml_file)
+            self.assertEqual(summary["total_images"], 0)
+            self.assertEqual(summary["total_labels"], 0)
+            self.assertEqual(len(summary["errors"]), 0)
+            self.assertFalse(summary["is_ready_for_training"])
 
     def test_10_no_runtime_detection_dependency(self):
         """10. Xác nhận codebase sạch 100%, không còn import hay phụ thuộc vào YOLO Detection cũ."""
@@ -263,6 +271,42 @@ keypoints:
                 text,
                 f"File {py_file.name} still imports document_detector!",
             )
+
+    def test_11_importer_source_dir_and_prefix(self):
+        """11. Kiểm tra import_roboflow_dataset với thư mục nguồn và tiền tố filename."""
+        from scripts.pose.import_roboflow import import_roboflow_dataset
+        with tempfile.TemporaryDirectory() as tmpdir:
+            src_path = Path(tmpdir) / "mock_gplx_dir"
+            (src_path / "train" / "images").mkdir(parents=True)
+            (src_path / "train" / "labels").mkdir(parents=True)
+
+            yaml_content = "names:\n  0: gplx\nkpt_shape: [4, 3]\nflip_idx: [1, 0, 3, 2]\n"
+            (src_path / "data.yaml").write_text(yaml_content, encoding="utf-8")
+
+            # 1 class + 4 bbox + 4*3 kpts = 17 tokens
+            sample_lbl = "0 0.5 0.5 0.8 0.5 0.1 0.1 2 0.9 0.1 2 0.9 0.9 2 0.1 0.9 2\n"
+            (src_path / "train" / "images" / "sample.jpg").write_bytes(b"\xff\xd8\xff\xe0" + b"\x00" * 50)
+            (src_path / "train" / "labels" / "sample.txt").write_text(sample_lbl, encoding="utf-8")
+
+            tgt_dir = Path(tmpdir) / "target_pose"
+            report = import_roboflow_dataset(
+                source_path=src_path,
+                target_pose_dir=tgt_dir,
+                prefix="gplx_",
+                dry_run=False,
+            )
+            self.assertEqual(report["total_images"], 1)
+            self.assertEqual(report["class_remap_applied"][0], 1)  # mapped to class 1 (gplx)
+
+            # Kiểm tra file sinh ra có prefix gplx_
+            out_img = tgt_dir / "images" / "train" / "gplx_sample.jpg"
+            out_lbl = tgt_dir / "labels" / "train" / "gplx_sample.txt"
+            self.assertTrue(out_img.exists())
+            self.assertTrue(out_lbl.exists())
+
+            # Kiểm tra nội dung nhãn đã đổi class 0 -> 1
+            lbl_line = out_lbl.read_text(encoding="utf-8").strip()
+            self.assertTrue(lbl_line.startswith("1 "))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,2635 @@
+{
+  "timestamp": "2026-11-23 03:41:14",
+  "total_samples": 31,
+  "mean_latency_ms": 30998.07,
+  "stats_after": {
+    "license_number": {
+      "total": 31,
+      "extracted_count": 29,
+      "extraction_rate": 0.9355,
+      "valid_count": 28,
+      "validation_rate": 0.9032,
+      "exact_match_count": 12,
+      "exact_match_rate": 0.3871,
+      "false_acceptance_count": 16,
+      "false_acceptance_rate": 0.5161,
+      "mean_cer": 0.2957,
+      "mean_wer": 0.6129
+    },
+    "full_name": {
+      "total": 31,
+      "extracted_count": 30,
+      "extraction_rate": 0.9677,
+      "valid_count": 29,
+      "validation_rate": 0.9355,
+      "exact_match_count": 0,
+      "exact_match_rate": 0.0,
+      "false_acceptance_count": 29,
+      "false_acceptance_rate": 0.9355,
+      "mean_cer": 0.4721,
+      "mean_wer": 0.828
+    },
+    "address": {
+      "total": 31,
+      "extracted_count": 30,
+      "extraction_rate": 0.9677,
+      "valid_count": 24,
+      "validation_rate": 0.7742,
+      "exact_match_count": 0,
+      "exact_match_rate": 0.0,
+      "false_acceptance_count": 24,
+      "false_acceptance_rate": 0.7742,
+      "mean_cer": 0.9668,
+      "mean_wer": 1.3042
+    }
+  },
+  "movement": {
+    "license_number": {
+      "improved_count": 15,
+      "regressed_count": 4,
+      "unchanged_count": 12,
+      "improved_samples": [
+        {
+          "index": 1,
+          "delta_cer": -0.3333
+        },
+        {
+          "index": 2,
+          "delta_cer": -0.5
+        },
+        {
+          "index": 4,
+          "delta_cer": -0.3333
+        },
+        {
+          "index": 5,
+          "delta_cer": -0.6667
+        },
+        {
+          "index": 6,
+          "delta_cer": -0.5833
+        },
+        {
+          "index": 7,
+          "delta_cer": -0.1667
+        },
+        {
+          "index": 8,
+          "delta_cer": -0.3333
+        },
+        {
+          "index": 9,
+          "delta_cer": -0.4166
+        },
+        {
+          "index": 10,
+          "delta_cer": -0.1667
+        },
+        {
+          "index": 15,
+          "delta_cer": -0.4166
+        },
+        {
+          "index": 16,
+          "delta_cer": -0.3333
+        },
+        {
+          "index": 18,
+          "delta_cer": -0.3333
+        },
+        {
+          "index": 19,
+          "delta_cer": -0.5
+        },
+        {
+          "index": 22,
+          "delta_cer": -0.3333
+        },
+        {
+          "index": 25,
+          "delta_cer": -0.3333
+        }
+      ],
+      "regressed_samples": [
+        {
+          "index": 3,
+          "delta_cer": 0.1666
+        },
+        {
+          "index": 20,
+          "delta_cer": 0.4167
+        },
+        {
+          "index": 21,
+          "delta_cer": 0.1667
+        },
+        {
+          "index": 30,
+          "delta_cer": 0.1667
+        }
+      ]
+    },
+    "full_name": {
+      "improved_count": 13,
+      "regressed_count": 6,
+      "unchanged_count": 12,
+      "improved_samples": [
+        {
+          "index": 2,
+          "delta_cer": -1.4546
+        },
+        {
+          "index": 3,
+          "delta_cer": -0.1819
+        },
+        {
+          "index": 5,
+          "delta_cer": -1.8182
+        },
+        {
+          "index": 16,
+          "delta_cer": -0.9091
+        },
+        {
+          "index": 18,
+          "delta_cer": -0.8182
+        },
+        {
+          "index": 20,
+          "delta_cer": -0.0909
+        },
+        {
+          "index": 22,
+          "delta_cer": -0.6364
+        },
+        {
+          "index": 23,
+          "delta_cer": -0.4546
+        },
+        {
+          "index": 24,
+          "delta_cer": -0.3636
+        },
+        {
+          "index": 25,
+          "delta_cer": -0.0909
+        },
+        {
+          "index": 26,
+          "delta_cer": -0.5455
+        },
+        {
+          "index": 27,
+          "delta_cer": -0.0909
+        },
+        {
+          "index": 29,
+          "delta_cer": -1.0
+        }
+      ],
+      "regressed_samples": [
+        {
+          "index": 4,
+          "delta_cer": 0.0909
+        },
+        {
+          "index": 6,
+          "delta_cer": 0.0909
+        },
+        {
+          "index": 8,
+          "delta_cer": 0.0909
+        },
+        {
+          "index": 10,
+          "delta_cer": 0.4546
+        },
+        {
+          "index": 15,
+          "delta_cer": 0.0909
+        },
+        {
+          "index": 19,
+          "delta_cer": 0.9091
+        }
+      ]
+    },
+    "address": {
+      "improved_count": 16,
+      "regressed_count": 12,
+      "unchanged_count": 3,
+      "improved_samples": [
+        {
+          "index": 1,
+          "delta_cer": -0.2122
+        },
+        {
+          "index": 3,
+          "delta_cer": -0.8485
+        },
+        {
+          "index": 4,
+          "delta_cer": -0.0909
+        },
+        {
+          "index": 5,
+          "delta_cer": -1.0
+        },
+        {
+          "index": 8,
+          "delta_cer": -1.2424
+        },
+        {
+          "index": 9,
+          "delta_cer": -0.0606
+        },
+        {
+          "index": 10,
+          "delta_cer": -0.091
+        },
+        {
+          "index": 13,
+          "delta_cer": -0.0909
+        },
+        {
+          "index": 14,
+          "delta_cer": -0.2424
+        },
+        {
+          "index": 16,
+          "delta_cer": -0.4242
+        },
+        {
+          "index": 17,
+          "delta_cer": -1.1818
+        },
+        {
+          "index": 18,
+          "delta_cer": -0.2121
+        },
+        {
+          "index": 19,
+          "delta_cer": -0.0606
+        },
+        {
+          "index": 27,
+          "delta_cer": -0.5455
+        },
+        {
+          "index": 28,
+          "delta_cer": -0.394
+        },
+        {
+          "index": 29,
+          "delta_cer": -1.3334
+        }
+      ],
+      "regressed_samples": [
+        {
+          "index": 2,
+          "delta_cer": 1.3333
+        },
+        {
+          "index": 6,
+          "delta_cer": 0.0606
+        },
+        {
+          "index": 7,
+          "delta_cer": 0.091
+        },
+        {
+          "index": 12,
+          "delta_cer": 0.0303
+        },
+        {
+          "index": 15,
+          "delta_cer": 0.1818
+        },
+        {
+          "index": 20,
+          "delta_cer": 1.7576
+        },
+        {
+          "index": 21,
+          "delta_cer": 0.5152
+        },
+        {
+          "index": 22,
+          "delta_cer": 0.2424
+        },
+        {
+          "index": 24,
+          "delta_cer": 0.1515
+        },
+        {
+          "index": 25,
+          "delta_cer": 0.2424
+        },
+        {
+          "index": 26,
+          "delta_cer": 0.1516
+        },
+        {
+          "index": 30,
+          "delta_cer": 0.1212
+        }
+      ]
+    }
+  },
+  "records": [
+    {
+      "index": 1,
+      "filename": "gplx_1794202636401_499751437511627297_2033087232165695992_05b594d5fe7d894f557b72d1eda3619c_jpg.rf.97d268ccb853685a4cdaf45a9c01e4b4.jpg",
+      "is_tuning_sample": true,
+      "latency_ms": 20596.66899999138,
+      "fields": {
+        "license_number": {
+          "pred": "300248016796",
+          "raw": "Sô/ No; 300248016796",
+          "gt": "300248016796",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": true,
+          "cer": 0.0,
+          "wer": 0.0,
+          "false_acceptance": false
+        },
+        "full_name": {
+          "pred": "VÚ NGQC BẢO",
+          "raw": "VÚ NGQC BẢO",
+          "gt": "VŨ NGỌC BẢO",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.1818,
+          "wer": 0.6667,
+          "false_acceptance": true
+        },
+        "address": {
+          "pred": "X Nem Chinb, Ndm Sách, I.Háỉ Duong",
+          "raw": "X Nem Chinb, Ndm Sách, I.Háỉ Duong",
+          "gt": "X. Nam Chính, Nam Sách, Hải Dương",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.3333,
+          "wer": 0.8571,
+          "false_acceptance": true
+        }
+      },
+      "other_fields": {
+        "date_of_birth": {
+          "pred": "27/03/2006",
+          "gt": "27/03/2006",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "nationality": {
+          "pred": "Việt Nam",
+          "gt": "Việt Nam",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "license_class": {
+          "pred": "A1",
+          "gt": "A1",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "expiry": {
+          "pred": "Không thời hạn",
+          "gt": "Không thời hạn",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        }
+      }
+    },
+    {
+      "index": 2,
+      "filename": "gplx_1794202638976_499751437511627297_2033087232165695992_5c3c11b4431908f7efecace911ac4833_jpg.rf.63a9f9bd5b82fae0aa155d3876b0fafd.jpg",
+      "is_tuning_sample": false,
+      "latency_ms": 30933.929399994668,
+      "fields": {
+        "license_number": {
+          "pred": "300248016796",
+          "raw": "S0/ No; 300248016796",
+          "gt": "300248016796",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": true,
+          "cer": 0.0,
+          "wer": 0.0,
+          "false_acceptance": false
+        },
+        "full_name": {
+          "pred": "VÊNGQC BẢO",
+          "raw": "VÊNGQC BẢO",
+          "gt": "VŨ NGỌC BẢO",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.2727,
+          "wer": 0.6667,
+          "false_acceptance": true
+        },
+        "address": {
+          "pred": "4b9 VIGTNAM uch Nationality Noi cu trủ Address: H Nam Sảch, T. Hảỉ Duong X Nam Chinh, 26ỉ4 06 nảm ) car 2Othang [Quóc imanth",
+          "raw": "Voi cư trủAddress: Nam Sảcb, T. Hảỉ Duong YNam Chinb, H",
+          "gt": "X. Nam Chính, Nam Sách, Hải Dương",
+          "valid": false,
+          "clean": false,
+          "source": "failed",
+          "em": false,
+          "cer": 3.1212,
+          "wer": 3.2857,
+          "false_acceptance": false
+        }
+      },
+      "other_fields": {
+        "date_of_birth": {
+          "pred": "27/03/2006",
+          "gt": "27/03/2006",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "nationality": {
+          "pred": "Việt Nam",
+          "gt": "Việt Nam",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "license_class": {
+          "pred": null,
+          "gt": "A1",
+          "valid": false,
+          "em": false,
+          "cer": 1.0
+        },
+        "expiry": {
+          "pred": null,
+          "gt": "Không thời hạn",
+          "valid": false,
+          "em": false,
+          "cer": 1.0
+        }
+      }
+    },
+    {
+      "index": 3,
+      "filename": "gplx_1794202639829_499751437511627297_2033087232165695992_b8612953a55602001467c5e545d38d2b_jpg.rf.542fa7e52cc4b8c54f5087e58f1fe551.jpg",
+      "is_tuning_sample": false,
+      "latency_ms": 35402.78879995458,
+      "fields": {
+        "license_number": {
+          "pred": "24016796080",
+          "raw": "248016790",
+          "gt": "300248016796",
+          "valid": false,
+          "clean": true,
+          "source": "failed",
+          "em": false,
+          "cer": 0.5833,
+          "wer": 1.0,
+          "false_acceptance": false
+        },
+        "full_name": {
+          "pred": "NGOC BẢO",
+          "raw": "~(NGOC BẢO",
+          "gt": "VŨ NGỌC BẢO",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.3636,
+          "wer": 0.6667,
+          "false_acceptance": true
+        },
+        "address": {
+          "pred": "Mu €U UiAcar, 1Ha Duorg, Nni sk l, XSaz QunE",
+          "raw": "Mu €U UiAcar, 1Ha Duorg, Nni sk l, XSaz QunE ,",
+          "gt": "X. Nam Chính, Nam Sách, Hải Dương",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 1.0303,
+          "wer": 1.4286,
+          "false_acceptance": true
+        }
+      },
+      "other_fields": {
+        "date_of_birth": {
+          "pred": "c 006",
+          "gt": "27/03/2006",
+          "valid": false,
+          "em": false,
+          "cer": 0.7
+        },
+        "nationality": {
+          "pred": null,
+          "gt": "Việt Nam",
+          "valid": false,
+          "em": false,
+          "cer": 1.0
+        },
+        "license_class": {
+          "pred": "A1",
+          "gt": "A1",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "expiry": {
+          "pred": null,
+          "gt": "Không thời hạn",
+          "valid": false,
+          "em": false,
+          "cer": 1.0
+        }
+      }
+    },
+    {
+      "index": 4,
+      "filename": "gplx_1794202725236_499751437511627297_2033087232165695992_7e9ff8f31f9aa0370867f13ebd87164e_jpg.rf.05bdd00a4f26a59cc9bdc20ef2485e48.jpg",
+      "is_tuning_sample": false,
+      "latency_ms": 36882.77279998874,
+      "fields": {
+        "license_number": {
+          "pred": "300248016796",
+          "raw": "SW/ No: 300248016796",
+          "gt": "300248016796",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": true,
+          "cer": 0.0,
+          "wer": 0.0,
+          "false_acceptance": false
+        },
+        "full_name": {
+          "pred": "VO NCOC IO",
+          "raw": "vO NcOC #iO",
+          "gt": "VŨ NGỌC BẢO",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.4545,
+          "wer": 1.0,
+          "false_acceptance": true
+        },
+        "address": {
+          "pred": "X Nem Chính, H. Nam Sdch, T. Hảl Duong",
+          "raw": "X Nem Chính, H. Nam Sdch, T. Hảl Duong",
+          "gt": "X. Nam Chính, Nam Sách, Hải Dương",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.3636,
+          "wer": 1.0,
+          "false_acceptance": true
+        }
+      },
+      "other_fields": {
+        "date_of_birth": {
+          "pred": "o 27/08/200g VIFTNAM",
+          "gt": "27/03/2006",
+          "valid": false,
+          "em": false,
+          "cer": 1.2
+        },
+        "nationality": {
+          "pred": "Việt Nam",
+          "gt": "Việt Nam",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "license_class": {
+          "pred": "D",
+          "gt": "A1",
+          "valid": true,
+          "em": false,
+          "cer": 1.0
+        },
+        "expiry": {
+          "pred": null,
+          "gt": "Không thời hạn",
+          "valid": false,
+          "em": false,
+          "cer": 1.0
+        }
+      }
+    },
+    {
+      "index": 5,
+      "filename": "gplx_1794202725784_499751437511627297_2033087232165695992_1b1b4dcc6a3a7b0c74a187ef42569436_jpg.rf.cd0db6c31ef5443d43b54e442d0eb067.jpg",
+      "is_tuning_sample": false,
+      "latency_ms": 27680.938100034837,
+      "fields": {
+        "license_number": {
+          "pred": "300248016796",
+          "raw": "Sô/ No: 300248016796",
+          "gt": "300248016796",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": true,
+          "cer": 0.0,
+          "wer": 0.0,
+          "false_acceptance": false
+        },
+        "full_name": {
+          "pred": "NGOC BO",
+          "raw": "NGOC BO",
+          "gt": "VŨ NGỌC BẢO",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.4545,
+          "wer": 1.0,
+          "false_acceptance": true
+        },
+        "address": {
+          "pred": "X Nan Chinb, IL Nam, T Hai, 4, Sach, Duong",
+          "raw": "X Nan Chinb, IL Nam T Hai 4 Sach , Duong",
+          "gt": "X. Nam Chính, Nam Sách, Hải Dương",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.697,
+          "wer": 1.4286,
+          "false_acceptance": true
+        }
+      },
+      "other_fields": {
+        "date_of_birth": {
+          "pred": "27/03/2006",
+          "gt": "27/03/2006",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "nationality": {
+          "pred": "Việt Nam",
+          "gt": "Việt Nam",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "license_class": {
+          "pred": "C",
+          "gt": "A1",
+          "valid": true,
+          "em": false,
+          "cer": 1.0
+        },
+        "expiry": {
+          "pred": "Không thời hạn",
+          "gt": "Không thời hạn",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        }
+      }
+    },
+    {
+      "index": 6,
+      "filename": "gplx_1794202727041_499751437511627297_2033087232165695992_d158c77ad3325777ace46f27abbfc1d6_jpg.rf.c4f01bc0803992b60d94a6470db7c9ac.jpg",
+      "is_tuning_sample": false,
+      "latency_ms": 37631.12650002586,
+      "fields": {
+        "license_number": {
+          "pred": "300248016796",
+          "raw": "Sô/ No: 300248016796",
+          "gt": "300248016796",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": true,
+          "cer": 0.0,
+          "wer": 0.0,
+          "false_acceptance": false
+        },
+        "full_name": {
+          "pred": "VÚNGỌC BẢO",
+          "raw": "vÚNGỌC BẢO",
+          "gt": "VŨ NGỌC BẢO",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.1818,
+          "wer": 0.6667,
+          "false_acceptance": true
+        },
+        "address": {
+          "pred": "cu tiAddrss;, H.Nsm Sácb, T.Hál Duong, Nam Chlnb",
+          "raw": "cu tiAddrss; H.Nsm Sácb, T.Hál Duong Nam Chlnb,",
+          "gt": "X. Nam Chính, Nam Sách, Hải Dương",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.9697,
+          "wer": 1.1429,
+          "false_acceptance": true
+        }
+      },
+      "other_fields": {
+        "date_of_birth": {
+          "pred": "27/03/2006",
+          "gt": "27/03/2006",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "nationality": {
+          "pred": null,
+          "gt": "Việt Nam",
+          "valid": false,
+          "em": false,
+          "cer": 1.0
+        },
+        "license_class": {
+          "pred": null,
+          "gt": "A1",
+          "valid": false,
+          "em": false,
+          "cer": 1.0
+        },
+        "expiry": {
+          "pred": null,
+          "gt": "Không thời hạn",
+          "valid": false,
+          "em": false,
+          "cer": 1.0
+        }
+      }
+    },
+    {
+      "index": 7,
+      "filename": "gplx_1794202729698_499751437511627297_2033087232165695992_6c6c27c8c6e33737be248437e6447471_jpg.rf.26a927c5719f21b128aebf89c221bd4c.jpg",
+      "is_tuning_sample": false,
+      "latency_ms": 30167.555000050925,
+      "fields": {
+        "license_number": {
+          "pred": "560300248016",
+          "raw": "S6/No: 300248016796",
+          "gt": "300248016796",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.5,
+          "wer": 1.0,
+          "false_acceptance": true
+        },
+        "full_name": {
+          "pred": "VŨ NGQC BẢO BMNB VIFTNAM",
+          "raw": "VUNGYC 27/03/2006",
+          "gt": "VŨ NGỌC BẢO",
+          "valid": true,
+          "clean": true,
+          "source": "pose_rectified_fallback",
+          "em": false,
+          "cer": 1.2727,
+          "wer": 1.0,
+          "false_acceptance": true
+        },
+        "address": {
+          "pred": "Su[WAOOICSS, X Nam Chínb, H Nam Sách, Hải Duong",
+          "raw": "Su[WAOOICSS X Nam Chínb, H Nam Sách, I Hải Duong",
+          "gt": "X. Nam Chính, Nam Sách, Hải Dương",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.5758,
+          "wer": 0.7143,
+          "false_acceptance": true
+        }
+      },
+      "other_fields": {
+        "date_of_birth": {
+          "pred": "27/03/2006",
+          "gt": "27/03/2006",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "nationality": {
+          "pred": null,
+          "gt": "Việt Nam",
+          "valid": false,
+          "em": false,
+          "cer": 1.0
+        },
+        "license_class": {
+          "pred": "C",
+          "gt": "A1",
+          "valid": true,
+          "em": false,
+          "cer": 1.0
+        },
+        "expiry": {
+          "pred": "Không thời hạn",
+          "gt": "Không thời hạn",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        }
+      }
+    },
+    {
+      "index": 8,
+      "filename": "gplx_1794202809983_499751437511627297_2033087232165695992_1350aee7d740585ca9f9913829667bee_jpg.rf.66d22c26144b9992c18cc403b1974f79.jpg",
+      "is_tuning_sample": false,
+      "latency_ms": 23318.656600022223,
+      "fields": {
+        "license_number": {
+          "pred": "300248016796",
+          "raw": "Sô/ No: 300248016796",
+          "gt": "300248016796",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": true,
+          "cer": 0.0,
+          "wer": 0.0,
+          "false_acceptance": false
+        },
+        "full_name": {
+          "pred": "VỦ NCOC BẢO",
+          "raw": "VỦ NCOC BẢO",
+          "gt": "VŨ NGỌC BẢO",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.2727,
+          "wer": 0.6667,
+          "false_acceptance": true
+        },
+        "address": {
+          "pred": "Hoi Dưopg",
+          "raw": "Hoi Dưopg, X Nam Chinh, HL Nam Sảch, T, nâm)ear2024",
+          "gt": "X. Nam Chính, Nam Sách, Hải Dương",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.8182,
+          "wer": 1.0,
+          "false_acceptance": true
+        }
+      },
+      "other_fields": {
+        "date_of_birth": {
+          "pred": "27/03/2006",
+          "gt": "27/03/2006",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "nationality": {
+          "pred": "Việt Nam",
+          "gt": "Việt Nam",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "license_class": {
+          "pred": "A1",
+          "gt": "A1",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "expiry": {
+          "pred": "Không thời hạn",
+          "gt": "Không thời hạn",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        }
+      }
+    },
+    {
+      "index": 9,
+      "filename": "gplx_1794202810580_499751437511627297_2033087232165695992_cce09d295f90210b6fc96d53dc8c7422_jpg.rf.1f8d09419ceae43891b2b35a016ca374.jpg",
+      "is_tuning_sample": false,
+      "latency_ms": 39207.52589998301,
+      "fields": {
+        "license_number": {
+          "pred": "300244016706",
+          "raw": "300244016706",
+          "gt": "300248016796",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.1667,
+          "wer": 1.0,
+          "false_acceptance": true
+        },
+        "full_name": {
+          "pred": "ITCOC LIO",
+          "raw": "ItCOC Lio",
+          "gt": "VŨ NGỌC BẢO",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.7273,
+          "wer": 1.0,
+          "false_acceptance": true
+        },
+        "address": {
+          "pred": "eocaiioc",
+          "raw": "eocaiioc",
+          "gt": "X. Nam Chính, Nam Sách, Hải Dương",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.9394,
+          "wer": 1.0,
+          "false_acceptance": true
+        }
+      },
+      "other_fields": {
+        "date_of_birth": {
+          "pred": "1qv0o n",
+          "gt": "27/03/2006",
+          "valid": false,
+          "em": false,
+          "cer": 0.9
+        },
+        "nationality": {
+          "pred": null,
+          "gt": "Việt Nam",
+          "valid": false,
+          "em": false,
+          "cer": 1.0
+        },
+        "license_class": {
+          "pred": "A1",
+          "gt": "A1",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "expiry": {
+          "pred": null,
+          "gt": "Không thời hạn",
+          "valid": false,
+          "em": false,
+          "cer": 1.0
+        }
+      }
+    },
+    {
+      "index": 10,
+      "filename": "gplx_1794202812232_499751437511627297_2033087232165695992_92201b773b7c387ae922a59567322c21_jpg.rf.d5d71dda6396d8e9abff07c65a747e34.jpg",
+      "is_tuning_sample": false,
+      "latency_ms": 34934.521200018935,
+      "fields": {
+        "license_number": {
+          "pred": "300248016796",
+          "raw": "Sô/ No: 300248016796",
+          "gt": "300248016796",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": true,
+          "cer": 0.0,
+          "wer": 0.0,
+          "false_acceptance": false
+        },
+        "full_name": {
+          "pred": "SÔ NO",
+          "raw": "Sô/ No: 300248016796",
+          "gt": "VŨ NGỌC BẢO",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.7273,
+          "wer": 1.0,
+          "false_acceptance": true
+        },
+        "address": {
+          "pred": "Quốc tịch Nationality VIỆTNAM Address X Nam Chính, H Nam Sách, T Hai Hai",
+          "raw": "icư trú/Address: X Nam Chính, H. Nam I.Hải Sách, Duong",
+          "gt": "X. Nam Chính, Nam Sách, Hải Dương",
+          "valid": false,
+          "clean": false,
+          "source": "failed",
+          "em": false,
+          "cer": 1.4848,
+          "wer": 1.4286,
+          "false_acceptance": false
+        }
+      },
+      "other_fields": {
+        "date_of_birth": {
+          "pred": "27/03/2006",
+          "gt": "27/03/2006",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "nationality": {
+          "pred": "Việt Nam",
+          "gt": "Việt Nam",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "license_class": {
+          "pred": "A1",
+          "gt": "A1",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "expiry": {
+          "pred": "Không thời hạn",
+          "gt": "Không thời hạn",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        }
+      }
+    },
+    {
+      "index": 11,
+      "filename": "gplx_1794202905334_499751437511627297_2033087232165695992_cc1b829dd82d981d4971c79599392d32_jpg.rf.961afb8588417e89c345f4fa9876ca4e.jpg",
+      "is_tuning_sample": false,
+      "latency_ms": 40833.38560000993,
+      "fields": {
+        "license_number": {
+          "pred": null,
+          "raw": null,
+          "gt": "300248016796",
+          "valid": false,
+          "clean": true,
+          "source": "failed",
+          "em": false,
+          "cer": 1.0,
+          "wer": 1.0,
+          "false_acceptance": false
+        },
+        "full_name": {
+          "pred": null,
+          "raw": null,
+          "gt": "VŨ NGỌC BẢO",
+          "valid": false,
+          "clean": true,
+          "source": "failed",
+          "em": false,
+          "cer": 1.0,
+          "wer": 1.0,
+          "false_acceptance": false
+        },
+        "address": {
+          "pred": null,
+          "raw": null,
+          "gt": "X. Nam Chính, Nam Sách, Hải Dương",
+          "valid": false,
+          "clean": true,
+          "source": "unextracted",
+          "em": false,
+          "cer": 1.0,
+          "wer": 1.0,
+          "false_acceptance": false
+        }
+      },
+      "other_fields": {
+        "date_of_birth": {
+          "pred": null,
+          "gt": "27/03/2006",
+          "valid": false,
+          "em": false,
+          "cer": 1.0
+        },
+        "nationality": {
+          "pred": null,
+          "gt": "Việt Nam",
+          "valid": false,
+          "em": false,
+          "cer": 1.0
+        },
+        "license_class": {
+          "pred": "A1",
+          "gt": "A1",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "expiry": {
+          "pred": null,
+          "gt": "Không thời hạn",
+          "valid": false,
+          "em": false,
+          "cer": 1.0
+        }
+      }
+    },
+    {
+      "index": 12,
+      "filename": "gplx_1794202906223_499751437511627297_2033087232165695992_e4dbc1c3814eddb86ec2854f7d9e06f2_jpg.rf.84fd19d9a5855e6b03c1750a7ff2da77.jpg",
+      "is_tuning_sample": false,
+      "latency_ms": 33115.49820000073,
+      "fields": {
+        "license_number": {
+          "pred": "503624301670",
+          "raw": "503624301670",
+          "gt": "300248016796",
+          "valid": true,
+          "clean": true,
+          "source": "pose_rectified_fallback",
+          "em": false,
+          "cer": 0.5,
+          "wer": 1.0,
+          "false_acceptance": true
+        },
+        "full_name": {
+          "pred": "O VGACOCEO AA",
+          "raw": "o  < 1 Vgacoceo (556 aa70",
+          "gt": "VŨ NGỌC BẢO",
+          "valid": true,
+          "clean": true,
+          "source": "pose_rectified_fallback",
+          "em": false,
+          "cer": 0.9091,
+          "wer": 1.0,
+          "false_acceptance": true
+        },
+        "address": {
+          "pred": "Nc cr uiAcoess, XNan Chins H Yua Sace = Hde",
+          "raw": "Nc cr uiAcoess, XNan Chins H Yua Sace = Hde",
+          "gt": "X. Nam Chính, Nam Sách, Hải Dương",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 1.0303,
+          "wer": 1.4286,
+          "false_acceptance": true
+        }
+      },
+      "other_fields": {
+        "date_of_birth": {
+          "pred": "n 2082044",
+          "gt": "27/03/2006",
+          "valid": false,
+          "em": false,
+          "cer": 0.7
+        },
+        "nationality": {
+          "pred": null,
+          "gt": "Việt Nam",
+          "valid": false,
+          "em": false,
+          "cer": 1.0
+        },
+        "license_class": {
+          "pred": "A1",
+          "gt": "A1",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "expiry": {
+          "pred": "Không thời hạn",
+          "gt": "Không thời hạn",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        }
+      }
+    },
+    {
+      "index": 13,
+      "filename": "gplx_1794202906743_499751437511627297_2033087232165695992_3255272bb46212f603a1505368200413_jpg.rf.55a9c72b6fea939fa919a7b7744aec87.jpg",
+      "is_tuning_sample": false,
+      "latency_ms": 40786.2472999841,
+      "fields": {
+        "license_number": {
+          "pred": null,
+          "raw": "So",
+          "gt": "300248016796",
+          "valid": false,
+          "clean": true,
+          "source": "failed",
+          "em": false,
+          "cer": 1.0,
+          "wer": 1.0,
+          "false_acceptance": false
+        },
+        "full_name": {
+          "pred": "ASSNO",
+          "raw": "2",
+          "gt": "VŨ NGỌC BẢO",
+          "valid": false,
+          "clean": true,
+          "source": "failed",
+          "em": false,
+          "cer": 0.8182,
+          "wer": 1.0,
+          "false_acceptance": false
+        },
+        "address": {
+          "pred": "Srs, G22 Nrr/21",
+          "raw": "Srs, Sp, C, G22 Nrr/21",
+          "gt": "X. Nam Chính, Nam Sách, Hải Dương",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.9091,
+          "wer": 1.0,
+          "false_acceptance": true
+        }
+      },
+      "other_fields": {
+        "date_of_birth": {
+          "pred": ":assno Auesan",
+          "gt": "27/03/2006",
+          "valid": false,
+          "em": false,
+          "cer": 1.3
+        },
+        "nationality": {
+          "pred": null,
+          "gt": "Việt Nam",
+          "valid": false,
+          "em": false,
+          "cer": 1.0
+        },
+        "license_class": {
+          "pred": null,
+          "gt": "A1",
+          "valid": false,
+          "em": false,
+          "cer": 1.0
+        },
+        "expiry": {
+          "pred": null,
+          "gt": "Không thời hạn",
+          "valid": false,
+          "em": false,
+          "cer": 1.0
+        }
+      }
+    },
+    {
+      "index": 14,
+      "filename": "gplx_1794202908265_499751437511627297_2033087232165695992_fc570c11886df0e95d96c4a0c0ee4b54_jpg.rf.18309fe582a2bd7f2ea2967d0f964f6c.jpg",
+      "is_tuning_sample": false,
+      "latency_ms": 30706.46770001622,
+      "fields": {
+        "license_number": {
+          "pred": "501032470806",
+          "raw": "e VŨ NGOC BẢO",
+          "gt": "300248016796",
+          "valid": true,
+          "clean": true,
+          "source": "pose_rectified_fallback",
+          "em": false,
+          "cer": 0.6667,
+          "wer": 1.0,
+          "false_acceptance": true
+        },
+        "full_name": {
+          "pred": "VUANGCO { BINH VIETNAM",
+          "raw": "27/03/2006 0(B",
+          "gt": "VŨ NGỌC BẢO",
+          "valid": true,
+          "clean": true,
+          "source": "pose_rectified_fallback",
+          "em": false,
+          "cer": 1.5455,
+          "wer": 1.3333,
+          "false_acceptance": true
+        },
+        "address": {
+          "pred": "X Nom Chinb, JOdarg, montr",
+          "raw": "X Nom Chinb, H JOdarg montr",
+          "gt": "X. Nam Chính, Nam Sách, Hải Dương",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.6364,
+          "wer": 1.0,
+          "false_acceptance": true
+        }
+      },
+      "other_fields": {
+        "date_of_birth": {
+          "pred": "17/03/uu0 VIET YAM",
+          "gt": "27/03/2006",
+          "valid": false,
+          "em": false,
+          "cer": 1.2
+        },
+        "nationality": {
+          "pred": null,
+          "gt": "Việt Nam",
+          "valid": false,
+          "em": false,
+          "cer": 1.0
+        },
+        "license_class": {
+          "pred": "A1",
+          "gt": "A1",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "expiry": {
+          "pred": "Không thời hạn",
+          "gt": "Không thời hạn",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        }
+      }
+    },
+    {
+      "index": 15,
+      "filename": "gplx_1794202909099_499751437511627297_2033087232165695992_3e43509db7dc6f93f99576c8d1519545_jpg.rf.51eb58e1fbad74af3412047e7768834d.jpg",
+      "is_tuning_sample": false,
+      "latency_ms": 45167.15799999656,
+      "fields": {
+        "license_number": {
+          "pred": "300241016790",
+          "raw": "SW/ N0z 300241016790",
+          "gt": "300248016796",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.1667,
+          "wer": 1.0,
+          "false_acceptance": true
+        },
+        "full_name": {
+          "pred": "VUNGOC BAO",
+          "raw": "VUNGOC BAO",
+          "gt": "VŨ NGỌC BẢO",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.3636,
+          "wer": 1.0,
+          "false_acceptance": true
+        },
+        "address": {
+          "pred": "Sacb, Ile, Duong, Nam, 0",
+          "raw": "Sacb I Ile, Duong Nam 0",
+          "gt": "X. Nam Chính, Nam Sách, Hải Dương",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.8182,
+          "wer": 1.0,
+          "false_acceptance": true
+        }
+      },
+      "other_fields": {
+        "date_of_birth": {
+          "pred": "17/08/7000",
+          "gt": "27/03/2006",
+          "valid": true,
+          "em": false,
+          "cer": 0.4
+        },
+        "nationality": {
+          "pred": "Việt Nam",
+          "gt": "Việt Nam",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "license_class": {
+          "pred": "C",
+          "gt": "A1",
+          "valid": true,
+          "em": false,
+          "cer": 1.0
+        },
+        "expiry": {
+          "pred": null,
+          "gt": "Không thời hạn",
+          "valid": false,
+          "em": false,
+          "cer": 1.0
+        }
+      }
+    },
+    {
+      "index": 16,
+      "filename": "gplx_1794202910031_499751437511627297_2033087232165695992_a1e1bbd90ddd8185dca7a22027d23795_jpg.rf.bda38db3c5ad086d9841371d5f89f8f1.jpg",
+      "is_tuning_sample": false,
+      "latency_ms": 27377.73790000938,
+      "fields": {
+        "license_number": {
+          "pred": "300248016796",
+          "raw": "S0/ No: 300248016796",
+          "gt": "300248016796",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": true,
+          "cer": 0.0,
+          "wer": 0.0,
+          "false_acceptance": false
+        },
+        "full_name": {
+          "pred": "VO NGOC BẢO",
+          "raw": "VO NGOC BẢO",
+          "gt": "VŨ NGỌC BẢO",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.1818,
+          "wer": 0.6667,
+          "false_acceptance": true
+        },
+        "address": {
+          "pred": "X Nem Chính, 1I, Nam SochT, 2024",
+          "raw": "X Nem Chính, 1I Nam SochT 2024",
+          "gt": "X. Nam Chính, Nam Sách, Hải Dương",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.5152,
+          "wer": 0.8571,
+          "false_acceptance": true
+        }
+      },
+      "other_fields": {
+        "date_of_birth": {
+          "pred": "27/03/2006",
+          "gt": "27/03/2006",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "nationality": {
+          "pred": "Việt Nam",
+          "gt": "Việt Nam",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "license_class": {
+          "pred": "A1",
+          "gt": "A1",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "expiry": {
+          "pred": "Không thời hạn",
+          "gt": "Không thời hạn",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        }
+      }
+    },
+    {
+      "index": 17,
+      "filename": "gplx_1794202947984_499751437511627297_2033087232165695992_c8c1456b7731b5dc44c3d2a9a1f28142_jpg.rf.8253539887018b5b8076cd1e5d5326e1.jpg",
+      "is_tuning_sample": false,
+      "latency_ms": 25027.55130000878,
+      "fields": {
+        "license_number": {
+          "pred": "503002480167",
+          "raw": "Sâ/No;  300248016796",
+          "gt": "300248016796",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.3333,
+          "wer": 1.0,
+          "false_acceptance": true
+        },
+        "full_name": {
+          "pred": "VŨ NCQC BẢO",
+          "raw": "VŨ NCQC BẢO",
+          "gt": "VŨ NGỌC BẢO",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.1818,
+          "wer": 0.3333,
+          "false_acceptance": true
+        },
+        "address": {
+          "pred": "Nan, Sach, T. Hái Duong, X Nam Chínb H",
+          "raw": "i cu trúAddress: Nan Sach, T. Hái Duong X Nam Chínb H",
+          "gt": "X. Nam Chính, Nam Sách, Hải Dương",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.9394,
+          "wer": 1.2857,
+          "false_acceptance": true
+        }
+      },
+      "other_fields": {
+        "date_of_birth": {
+          "pred": "27/03/2006",
+          "gt": "27/03/2006",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "nationality": {
+          "pred": "Việt Nam",
+          "gt": "Việt Nam",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "license_class": {
+          "pred": "C",
+          "gt": "A1",
+          "valid": true,
+          "em": false,
+          "cer": 1.0
+        },
+        "expiry": {
+          "pred": "Không thời hạn",
+          "gt": "Không thời hạn",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        }
+      }
+    },
+    {
+      "index": 18,
+      "filename": "gplx_1794202949456_499751437511627297_2033087232165695992_a6fc720ee2c3e117e3f192dc0ec53579_jpg.rf.984e4f30b9f6639fef55688013073f65.jpg",
+      "is_tuning_sample": false,
+      "latency_ms": 28927.370299992617,
+      "fields": {
+        "license_number": {
+          "pred": "300248016796",
+          "raw": "300248016796",
+          "gt": "300248016796",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": true,
+          "cer": 0.0,
+          "wer": 0.0,
+          "false_acceptance": false
+        },
+        "full_name": {
+          "pred": "VÊNGOC BẨO",
+          "raw": "VÊNGOC BẨO",
+          "gt": "VŨ NGỌC BẢO",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.3636,
+          "wer": 1.0,
+          "false_acceptance": true
+        },
+        "address": {
+          "pred": "Sacb, 1kai, Dvurg",
+          "raw": "X, Nam, Chinh, H Nam, Sacb ., 1kai, Dvurg",
+          "gt": "X. Nam Chính, Nam Sách, Hải Dương",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.7879,
+          "wer": 1.0,
+          "false_acceptance": true
+        }
+      },
+      "other_fields": {
+        "date_of_birth": {
+          "pred": "27/03/2006",
+          "gt": "27/03/2006",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "nationality": {
+          "pred": null,
+          "gt": "Việt Nam",
+          "valid": false,
+          "em": false,
+          "cer": 1.0
+        },
+        "license_class": {
+          "pred": "C",
+          "gt": "A1",
+          "valid": true,
+          "em": false,
+          "cer": 1.0
+        },
+        "expiry": {
+          "pred": "Không thời hạn",
+          "gt": "Không thời hạn",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        }
+      }
+    },
+    {
+      "index": 19,
+      "filename": "gplx_1794202949891_499751437511627297_2033087232165695992_365354b3cfd8e5072d4a2963d14eb6e2_jpg.rf.0c2329b06ddc52a2d7c283d16bbeed30.jpg",
+      "is_tuning_sample": false,
+      "latency_ms": 39168.705100019,
+      "fields": {
+        "license_number": {
+          "pred": "300248016796",
+          "raw": "300248016796",
+          "gt": "300248016796",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": true,
+          "cer": 0.0,
+          "wer": 0.0,
+          "false_acceptance": false
+        },
+        "full_name": {
+          "pred": "EDAD VUNGOC O BÀO { BƯRO",
+          "raw": "30/ .u: 8 300248016796",
+          "gt": "VŨ NGỌC BẢO",
+          "valid": true,
+          "clean": true,
+          "source": "pose_rectified_fallback",
+          "em": false,
+          "cer": 1.5455,
+          "wer": 2.0,
+          "false_acceptance": true
+        },
+        "address": {
+          "pred": "Chinh, Nom, Sácb, 1 Hả",
+          "raw": "X Nam, Chinh ,, 4, Nom, Sácb ,, 1 Hả:",
+          "gt": "X. Nam Chính, Nam Sách, Hải Dương",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.5758,
+          "wer": 1.0,
+          "false_acceptance": true
+        }
+      },
+      "other_fields": {
+        "date_of_birth": {
+          "pred": "096 Vo BãO NCOC 27/03/2006",
+          "gt": "27/03/2006",
+          "valid": true,
+          "em": false,
+          "cer": 1.6
+        },
+        "nationality": {
+          "pred": null,
+          "gt": "Việt Nam",
+          "valid": false,
+          "em": false,
+          "cer": 1.0
+        },
+        "license_class": {
+          "pred": "A1",
+          "gt": "A1",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "expiry": {
+          "pred": "Không thời hạn",
+          "gt": "Không thời hạn",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        }
+      }
+    },
+    {
+      "index": 20,
+      "filename": "gplx_1794202977068_499751437511627297_2033087232165695992_c5c2e536243d754c3a898ffd03dfd160_jpg.rf.24eefe9f7a7d5679b636d2b2a6fe98c6.jpg",
+      "is_tuning_sample": false,
+      "latency_ms": 34312.693600018974,
+      "fields": {
+        "license_number": {
+          "pred": "565030024881",
+          "raw": "S6/ So: 300248816706",
+          "gt": "300248016796",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.75,
+          "wer": 1.0,
+          "false_acceptance": true
+        },
+        "full_name": {
+          "pred": "VÚ NGQC BẢO",
+          "raw": "VÚ NGQC BẢO",
+          "gt": "VŨ NGỌC BẢO",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.1818,
+          "wer": 0.6667,
+          "false_acceptance": true
+        },
+        "address": {
+          "pred": "Qvoc Ucn<hopehln < Fi Nai cutúaddress X Nann Chinh H Nam Sach; T. Hai Duong Hat Duong \"gay",
+          "raw": "arcuiaddress: X Nam Chinh H Nam Sach, T.Hai Ducng",
+          "gt": "X. Nam Chính, Nam Sách, Hải Dương",
+          "valid": false,
+          "clean": false,
+          "source": "failed",
+          "em": false,
+          "cer": 2.0303,
+          "wer": 2.4286,
+          "false_acceptance": false
+        }
+      },
+      "other_fields": {
+        "date_of_birth": {
+          "pred": "27/03/2006",
+          "gt": "27/03/2006",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "nationality": {
+          "pred": "Việt Nam",
+          "gt": "Việt Nam",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "license_class": {
+          "pred": "A1",
+          "gt": "A1",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "expiry": {
+          "pred": "Không thời hạn",
+          "gt": "Không thời hạn",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        }
+      }
+    },
+    {
+      "index": 21,
+      "filename": "gplx_1794202978825_499751437511627297_2033087232165695992_66d57f92ad805051d43f974852ec57ba_jpg.rf.30c58360de2040fc3208b0a8138e0533.jpg",
+      "is_tuning_sample": false,
+      "latency_ms": 26899.900200020056,
+      "fields": {
+        "license_number": {
+          "pred": "030024801679",
+          "raw": "S0/ Yo: 300248016796",
+          "gt": "300248016796",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.1667,
+          "wer": 1.0,
+          "false_acceptance": true
+        },
+        "full_name": {
+          "pred": "VÙNGQC BẢO",
+          "raw": "VÙNGQC BẢO",
+          "gt": "VŨ NGỌC BẢO",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.2727,
+          "wer": 0.6667,
+          "false_acceptance": true
+        },
+        "address": {
+          "pred": "Quoc uch Nanonelity . VIETNAM Nai cuuú Address X Nam Chinh, H Nam Sảcb, T Ha Duởug",
+          "raw": "0i cu tÚAddress X Nam Chinb.H Nam Sicb",
+          "gt": "X. Nam Chính, Nam Sách, Hải Dương",
+          "valid": false,
+          "clean": false,
+          "source": "failed",
+          "em": false,
+          "cer": 1.7879,
+          "wer": 2.1429,
+          "false_acceptance": false
+        }
+      },
+      "other_fields": {
+        "date_of_birth": {
+          "pred": "27/03/2006",
+          "gt": "27/03/2006",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "nationality": {
+          "pred": null,
+          "gt": "Việt Nam",
+          "valid": false,
+          "em": false,
+          "cer": 1.0
+        },
+        "license_class": {
+          "pred": "A1",
+          "gt": "A1",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "expiry": {
+          "pred": "Không thời hạn",
+          "gt": "Không thời hạn",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        }
+      }
+    },
+    {
+      "index": 22,
+      "filename": "gplx_1794202981531_499751437511627297_2033087232165695992_4afba53fbb8ef86239ed288c9494293b_jpg.rf.3f9f0c0442f3a8475fc750ad0ed7977e.jpg",
+      "is_tuning_sample": false,
+      "latency_ms": 36130.32439997187,
+      "fields": {
+        "license_number": {
+          "pred": "300248016796",
+          "raw": "300248016796",
+          "gt": "300248016796",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": true,
+          "cer": 0.0,
+          "wer": 0.0,
+          "false_acceptance": false
+        },
+        "full_name": {
+          "pred": "VC NGQC NIO",
+          "raw": "VC NGQC nio",
+          "gt": "VŨ NGỌC BẢO",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.3636,
+          "wer": 1.0,
+          "false_acceptance": true
+        },
+        "address": {
+          "pred": "Xn (hnh, 4",
+          "raw": "Xn (hnh 4",
+          "gt": "X. Nam Chính, Nam Sách, Hải Dương",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.7879,
+          "wer": 1.0,
+          "false_acceptance": true
+        }
+      },
+      "other_fields": {
+        "date_of_birth": {
+          "pred": "1e ra 27yzooe Vieiniu",
+          "gt": "27/03/2006",
+          "valid": false,
+          "em": false,
+          "cer": 1.9
+        },
+        "nationality": {
+          "pred": "Việt Nam",
+          "gt": "Việt Nam",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "license_class": {
+          "pred": "E",
+          "gt": "A1",
+          "valid": true,
+          "em": false,
+          "cer": 1.0
+        },
+        "expiry": {
+          "pred": "Không thời hạn",
+          "gt": "Không thời hạn",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        }
+      }
+    },
+    {
+      "index": 23,
+      "filename": "gplx_1794202982384_499751437511627297_2033087232165695992_6b3a590b36bb25646ae890709d9776d0_jpg.rf.9aa5cac302f629a9cf5bd77b8abffaf5.jpg",
+      "is_tuning_sample": false,
+      "latency_ms": 23339.797599997837,
+      "fields": {
+        "license_number": {
+          "pred": "503002401679",
+          "raw": "Sh/No: 30024n016796",
+          "gt": "300248016796",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.3333,
+          "wer": 1.0,
+          "false_acceptance": true
+        },
+        "full_name": {
+          "pred": "VÉ NGQC BẢO",
+          "raw": "VÉ NGQC BẢO",
+          "gt": "VŨ NGỌC BẢO",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.1818,
+          "wer": 0.6667,
+          "false_acceptance": true
+        },
+        "address": {
+          "pred": "X Nan Chinh, H Nom Such, T, Hai Duong",
+          "raw": "X Nan Chinh, H Nom Such, T Hai Duong",
+          "gt": "X. Nam Chính, Nam Sách, Hải Dương",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.3939,
+          "wer": 1.2857,
+          "false_acceptance": true
+        }
+      },
+      "other_fields": {
+        "date_of_birth": {
+          "pred": "27/03/2006",
+          "gt": "27/03/2006",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "nationality": {
+          "pred": "Việt Nam",
+          "gt": "Việt Nam",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "license_class": {
+          "pred": "C",
+          "gt": "A1",
+          "valid": true,
+          "em": false,
+          "cer": 1.0
+        },
+        "expiry": {
+          "pred": "Không thời hạn",
+          "gt": "Không thời hạn",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        }
+      }
+    },
+    {
+      "index": 24,
+      "filename": "gplx_1794202982455_499751437511627297_2033087232165695992_210a1c8503644bea9355d7bbd3cfb1a9_jpg.rf.0ca0ce01ab88c4949091e74590add0a2.jpg",
+      "is_tuning_sample": false,
+      "latency_ms": 38035.578300012276,
+      "fields": {
+        "license_number": {
+          "pred": "512467610008",
+          "raw": "0 80 1",
+          "gt": "300248016796",
+          "valid": true,
+          "clean": true,
+          "source": "pose_rectified_fallback",
+          "em": false,
+          "cer": 0.8333,
+          "wer": 1.0,
+          "false_acceptance": true
+        },
+        "full_name": {
+          "pred": "VO XCOC NIO",
+          "raw": "vO XCOC nio",
+          "gt": "VŨ NGỌC BẢO",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.5455,
+          "wer": 1.0,
+          "false_acceptance": true
+        },
+        "address": {
+          "pred": "Nui (v \"Ú Adwren, X Nan ChiEk_H Num Skh, HarDuong",
+          "raw": "Nui (v \"Ú Adwren, X Nan ChiEk_H Num Skh ,, HarDuong",
+          "gt": "X. Nam Chính, Nam Sách, Hải Dương",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 1.0,
+          "wer": 1.4286,
+          "false_acceptance": true
+        }
+      },
+      "other_fields": {
+        "date_of_birth": {
+          "pred": "e0 1a 1ly2ooo ViE( nay",
+          "gt": "27/03/2006",
+          "valid": false,
+          "em": false,
+          "cer": 2.1
+        },
+        "nationality": {
+          "pred": null,
+          "gt": "Việt Nam",
+          "valid": false,
+          "em": false,
+          "cer": 1.0
+        },
+        "license_class": {
+          "pred": "C",
+          "gt": "A1",
+          "valid": true,
+          "em": false,
+          "cer": 1.0
+        },
+        "expiry": {
+          "pred": null,
+          "gt": "Không thời hạn",
+          "valid": false,
+          "em": false,
+          "cer": 1.0
+        }
+      }
+    },
+    {
+      "index": 25,
+      "filename": "gplx_1794203006578_499751437511627297_2033087232165695992_4a8345a75e094c628000a32f8ca0e6c8_jpg.rf.f9060664b859799df9f510299e1536bd.jpg",
+      "is_tuning_sample": false,
+      "latency_ms": 24043.141499976628,
+      "fields": {
+        "license_number": {
+          "pred": "300248016796",
+          "raw": "Sô/No: 300248016796",
+          "gt": "300248016796",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": true,
+          "cer": 0.0,
+          "wer": 0.0,
+          "false_acceptance": false
+        },
+        "full_name": {
+          "pred": "VÚ NGOC BẢO",
+          "raw": "VÚ NGOC BẢO",
+          "gt": "VŨ NGỌC BẢO",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.1818,
+          "wer": 0.6667,
+          "false_acceptance": true
+        },
+        "address": {
+          "pred": "Quốc tich Natiopality : VIỆT NAM Noi cư trủ Address X Nam Chinh, H Nan Sảch, T, Hảỉ Dưong Hai Dvorg",
+          "raw": "1cu trú Address X Nam Chinh, H Nam Sảch, T, Hải Dưong",
+          "gt": "X. Nam Chính, Nam Sách, Hải Dương",
+          "valid": false,
+          "clean": false,
+          "source": "failed",
+          "em": false,
+          "cer": 2.2121,
+          "wer": 2.7143,
+          "false_acceptance": false
+        }
+      },
+      "other_fields": {
+        "date_of_birth": {
+          "pred": "27/03/2006",
+          "gt": "27/03/2006",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "nationality": {
+          "pred": "Việt Nam",
+          "gt": "Việt Nam",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "license_class": {
+          "pred": "A1",
+          "gt": "A1",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "expiry": {
+          "pred": "Không thời hạn",
+          "gt": "Không thời hạn",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        }
+      }
+    },
+    {
+      "index": 26,
+      "filename": "gplx_1794203006865_499751437511627297_2033087232165695992_0d5862262bf5c6c33c6eab1c120956cf_jpg.rf.820a524171aa2db93a1ebc07860ea6b2.jpg",
+      "is_tuning_sample": false,
+      "latency_ms": 25522.6907999604,
+      "fields": {
+        "license_number": {
+          "pred": "103002480167",
+          "raw": "Sól No: 300248016796",
+          "gt": "300248016796",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.3333,
+          "wer": 1.0,
+          "false_acceptance": true
+        },
+        "full_name": {
+          "pred": "VÚ NGQC BẢO",
+          "raw": "VÚ NGQC BẢO",
+          "gt": "VŨ NGỌC BẢO",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.1818,
+          "wer": 0.6667,
+          "false_acceptance": true
+        },
+        "address": {
+          "pred": "X Nam Chinb, Nani Sach, T, Hải Duong, 2024",
+          "raw": "X Nam Chinb,H Nani Sach, T Hải Duong 2024",
+          "gt": "X. Nam Chính, Nam Sách, Hải Dương",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.5152,
+          "wer": 1.0,
+          "false_acceptance": true
+        }
+      },
+      "other_fields": {
+        "date_of_birth": {
+          "pred": "27/03/2006",
+          "gt": "27/03/2006",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "nationality": {
+          "pred": "Việt Nam",
+          "gt": "Việt Nam",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "license_class": {
+          "pred": "D",
+          "gt": "A1",
+          "valid": true,
+          "em": false,
+          "cer": 1.0
+        },
+        "expiry": {
+          "pred": "Không thời hạn",
+          "gt": "Không thời hạn",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        }
+      }
+    },
+    {
+      "index": 27,
+      "filename": "gplx_1794203012934_499751437511627297_2033087232165695992_3ce006816394f9a235bbf5c1a4820e17_jpg.rf.32a7c65b42d2ee85c4b576e7b142721d.jpg",
+      "is_tuning_sample": false,
+      "latency_ms": 27157.7501000138,
+      "fields": {
+        "license_number": {
+          "pred": "130024801679",
+          "raw": "Solsv: 300248016796",
+          "gt": "300248016796",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.1667,
+          "wer": 1.0,
+          "false_acceptance": true
+        },
+        "full_name": {
+          "pred": "VŨ NGQC BẢO",
+          "raw": "VŨ NGQC BẢO",
+          "gt": "VŨ NGỌC BẢO",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.0909,
+          "wer": 0.3333,
+          "false_acceptance": true
+        },
+        "address": {
+          "pred": "X Nou Chínb, H Nam Sách, T Hảỉ Dvo",
+          "raw": "X Nou Chínb, H Nam Sách, T Hảỉ Dvo",
+          "gt": "X. Nam Chính, Nam Sách, Hải Dương",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.3939,
+          "wer": 1.0,
+          "false_acceptance": true
+        }
+      },
+      "other_fields": {
+        "date_of_birth": {
+          "pred": "27/03/2006",
+          "gt": "27/03/2006",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "nationality": {
+          "pred": "Việt Nam",
+          "gt": "Việt Nam",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "license_class": {
+          "pred": "C",
+          "gt": "A1",
+          "valid": true,
+          "em": false,
+          "cer": 1.0
+        },
+        "expiry": {
+          "pred": "Không thời hạn",
+          "gt": "Không thời hạn",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        }
+      }
+    },
+    {
+      "index": 28,
+      "filename": "gplx_1794203013400_499751437511627297_2033087232165695992_51a9e154fe6cba92b25f0ed3330cfc9f_jpg.rf.54f876eec8b00df768d8cd9c3b8f6357.jpg",
+      "is_tuning_sample": false,
+      "latency_ms": 29749.466000008397,
+      "fields": {
+        "license_number": {
+          "pred": "500300240167",
+          "raw": "S\"",
+          "gt": "300248016796",
+          "valid": true,
+          "clean": true,
+          "source": "pose_rectified_fallback",
+          "em": false,
+          "cer": 0.5,
+          "wer": 1.0,
+          "false_acceptance": true
+        },
+        "full_name": {
+          "pred": "VUNCOC BAO",
+          "raw": "VUNCOC BAO",
+          "gt": "VŨ NGỌC BẢO",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.4545,
+          "wer": 1.0,
+          "false_acceptance": true
+        },
+        "address": {
+          "pred": "X, Nam Chinh, Nom Sech T",
+          "raw": "X Nam Chinh, H Nom Sech T",
+          "gt": "X. Nam Chính, Nam Sách, Hải Dương",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.4242,
+          "wer": 0.8571,
+          "false_acceptance": true
+        }
+      },
+      "other_fields": {
+        "date_of_birth": {
+          "pred": "27/08/2006",
+          "gt": "27/03/2006",
+          "valid": true,
+          "em": false,
+          "cer": 0.1
+        },
+        "nationality": {
+          "pred": "Việt Nam",
+          "gt": "Việt Nam",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "license_class": {
+          "pred": "A1",
+          "gt": "A1",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "expiry": {
+          "pred": "Không thời hạn",
+          "gt": "Không thời hạn",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        }
+      }
+    },
+    {
+      "index": 29,
+      "filename": "gplx_1794203040314_499751437511627297_2033087232165695992_403c33b8d468c2a2123b03163677fea4_jpg.rf.ecd600e2a5bf5e78ecf5cb3c34c0d213.jpg",
+      "is_tuning_sample": false,
+      "latency_ms": 21594.830200017896,
+      "fields": {
+        "license_number": {
+          "pred": "503002480167",
+          "raw": "Số/No: 300248016796",
+          "gt": "300248016796",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.3333,
+          "wer": 1.0,
+          "false_acceptance": true
+        },
+        "full_name": {
+          "pred": "VŨ NGQC BẢO",
+          "raw": "VŨ NGQC BẢO",
+          "gt": "VŨ NGỌC BẢO",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.0909,
+          "wer": 0.3333,
+          "false_acceptance": true
+        },
+        "address": {
+          "pred": "X Nam Chinh, H Nam Sách, T",
+          "raw": "Noi cu trúAddress: X Nam Chinh, H Nam Sách, T.",
+          "gt": "X. Nam Chính, Nam Sách, Hải Dương",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.3939,
+          "wer": 0.7143,
+          "false_acceptance": true
+        }
+      },
+      "other_fields": {
+        "date_of_birth": {
+          "pred": "27/03/2006",
+          "gt": "27/03/2006",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "nationality": {
+          "pred": "Việt Nam",
+          "gt": "Việt Nam",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "license_class": {
+          "pred": "A1",
+          "gt": "A1",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "expiry": {
+          "pred": "Không thời hạn",
+          "gt": "Không thời hạn",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        }
+      }
+    },
+    {
+      "index": 30,
+      "filename": "gplx_1794203040711_499751437511627297_2033087232165695992_9133de4617f519654b41ee896a566b15_jpg.rf.1f7130e18be12482e0fdd584ec5bd375.jpg",
+      "is_tuning_sample": false,
+      "latency_ms": 22726.99170000851,
+      "fields": {
+        "license_number": {
+          "pred": "560300248016",
+          "raw": "S6/No: 300248016796",
+          "gt": "300248016796",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.5,
+          "wer": 1.0,
+          "false_acceptance": true
+        },
+        "full_name": {
+          "pred": "VÚ NGQC BẢO",
+          "raw": "vÚ NGQC BẢO",
+          "gt": "VŨ NGỌC BẢO",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.1818,
+          "wer": 0.6667,
+          "false_acceptance": true
+        },
+        "address": {
+          "pred": "Quốc tich Nationality . VIỆT NAM Noi cư VAddress Sách, I. Hải Dưong X Nam Chinh, H. Nam 20tháng",
+          "raw": "icu Dú Address: Sách, I. Hải Duong X Nam Chinh, H. Nam",
+          "gt": "X. Nam Chính, Nam Sách, Hải Dương",
+          "valid": false,
+          "clean": false,
+          "source": "failed",
+          "em": false,
+          "cer": 2.2424,
+          "wer": 2.2857,
+          "false_acceptance": false
+        }
+      },
+      "other_fields": {
+        "date_of_birth": {
+          "pred": "27/03/2006",
+          "gt": "27/03/2006",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "nationality": {
+          "pred": "Việt Nam",
+          "gt": "Việt Nam",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "license_class": {
+          "pred": "A1",
+          "gt": "A1",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "expiry": {
+          "pred": "Không thời hạn",
+          "gt": "Không thời hạn",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        }
+      }
+    },
+    {
+      "index": 31,
+      "filename": "gplx_1794203042199_499751437511627297_2033087232165695992_dd03a534539738524ad50edb80fa203a_jpg.rf.7908a545459cceed4910aba29ec5aced.jpg",
+      "is_tuning_sample": false,
+      "latency_ms": 23560.27429999085,
+      "fields": {
+        "license_number": {
+          "pred": "503002480167",
+          "raw": "Số/ No: 300248016796",
+          "gt": "300248016796",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.3333,
+          "wer": 1.0,
+          "false_acceptance": true
+        },
+        "full_name": {
+          "pred": "VŨ NGQC BẢO",
+          "raw": "VŨ NGQC BẢO",
+          "gt": "VŨ NGỌC BẢO",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.0909,
+          "wer": 0.3333,
+          "false_acceptance": true
+        },
+        "address": {
+          "pred": "X Nam Chính, H. Nam Sách, T Hái Dưong",
+          "raw": "trú /Address: X Nam Chính, H. Nam Sách, T Hái Dưong",
+          "gt": "X. Nam Chính, Nam Sách, Hải Dương",
+          "valid": true,
+          "clean": true,
+          "source": "rectified",
+          "em": false,
+          "cer": 0.2424,
+          "wer": 0.7143,
+          "false_acceptance": true
+        }
+      },
+      "other_fields": {
+        "date_of_birth": {
+          "pred": "27/03/2006",
+          "gt": "27/03/2006",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "nationality": {
+          "pred": "Việt Nam",
+          "gt": "Việt Nam",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "license_class": {
+          "pred": "A1",
+          "gt": "A1",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        },
+        "expiry": {
+          "pred": "Không thời hạn",
+          "gt": "Không thời hạn",
+          "valid": true,
+          "em": true,
+          "cer": 0.0
+        }
+      }
+    }
+  ]
+}

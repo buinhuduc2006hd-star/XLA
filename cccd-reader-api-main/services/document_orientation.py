@@ -234,11 +234,9 @@ class DocumentOrientationCorrector:
         header_crop = image[0:header_h, 0:w]
 
         # Chạy OCR nhanh trên dải tiêu đề
-        # Sử dụng beamWidth=1 hoặc greedy search nhẹ để tối ưu CPU
         try:
             results = self.reader.readtext(
                 header_crop,
-                decoder="greedy",
                 mag_ratio=1.0,
                 contrast_ths=0.1,
                 adjust_contrast=0.5,
@@ -254,7 +252,7 @@ class DocumentOrientationCorrector:
         num_boxes = 0
 
         for box, text, conf in results:
-            if conf < 0.25:
+            if conf < 0.20:
                 continue
             num_boxes += 1
             total_conf += conf
@@ -262,12 +260,18 @@ class DocumentOrientationCorrector:
             raw_texts.append(norm_text)
 
             for kw in keywords:
-                if kw in norm_text:
-                    matched_keywords.append(kw)
+                if len(kw) <= 2:
+                    if re.search(r"\b" + re.escape(kw) + r"\b", norm_text):
+                        matched_keywords.append(kw)
+                else:
+                    if kw in norm_text:
+                        matched_keywords.append(kw)
 
         # Tính điểm số:
-        # 1. Số từ khóa khớp (mỗi từ khóa khớp đóng góp 0.3 điểm)
-        kw_score = min(0.80, len(set(matched_keywords)) * 0.25)
+        # Từ khóa dài (>= 4 ký tự) đáng tin cậy hơn nhiều so với từ 2 ký tự
+        long_kw = [k for k in set(matched_keywords) if len(k) >= 4]
+        short_kw = [k for k in set(matched_keywords) if len(k) < 4]
+        kw_score = min(0.80, len(long_kw) * 0.30 + len(short_kw) * 0.10)
 
         # 2. Điểm tin cậy OCR của các khối văn bản tìm được
         avg_conf = (total_conf / num_boxes) if num_boxes > 0 else 0.0

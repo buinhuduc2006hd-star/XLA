@@ -28,6 +28,7 @@ from services.calibrated_rois import (
     extract_calibrated_gplx_fields,
     extract_calibrated_cccd_fields_with_raw,
     extract_calibrated_gplx_fields_with_raw,
+    extract_calibrated_gplx_fields_with_metadata,
     _crop_region,
     _normalize_width,
     _preprocess_dot_matrix,
@@ -38,9 +39,12 @@ from services.field_cleaner import (
     clean_full_name,
     clean_place_of_origin,
     clean_residence,
+    clean_gplx_address,
     has_label_contamination,
 )
+from services.document_orientation import get_shared_easyocr_reader
 from services.cccd_extractor import (
+    Box,
     _clean_id_candidate,
     _parse_date_string,
     _tokens,
@@ -87,7 +91,11 @@ def validate_license_number(val: str | None) -> bool:
     if not val:
         return False
     clean = re.sub(r"\D", "", val)
-    return 9 <= len(clean) <= 12
+    if len(clean) != 12:
+        return False
+    if any(c.isalpha() for c in val):
+        return False
+    return True
 
 
 def validate_full_name(val: str | None) -> bool:
@@ -301,6 +309,7 @@ class ExtractionResult:
     fallback_sources: dict[str, str | None]
     raw_fields: dict[str, str | None] = field(default_factory=dict)
     clean_flags: dict[str, bool] = field(default_factory=dict)
+    needs_review_flags: dict[str, bool] = field(default_factory=dict)
     total_fallbacks: int = 0
     successful_fallbacks: int = 0
 
@@ -343,6 +352,145 @@ def _extract_single_baseline_field(
     return None
 
 
+# Tọa độ điều chỉnh / mở rộng margin cho bước Pose-Rectified OCR Fallback trên ảnh nắn phẳng (856x540)
+POSE_FALLBACK_ROIS_CCCD: dict[str, Box] = {
+    "id_number": (0.35, 0.34, 0.90, 0.53),
+    "full_name": (0.25, 0.50, 0.80, 0.62),
+    "date_of_birth": (0.50, 0.58, 0.90, 0.72),
+    "place_of_origin": (0.25, 0.70, 0.96, 0.86),
+    "residence": (0.25, 0.80, 0.98, 0.99),
+    "expiry_date": (0.01, 0.72, 0.40, 0.96),
+}
+
+POSE_FALLBACK_ROIS_GPLX: dict[str, Box] = {
+    "license_number": (0.46, 0.28, 0.89, 0.36),
+    "full_name": (0.46, 0.30, 0.92, 0.42),
+    "date_of_birth": (0.58, 0.40, 0.86, 0.50),
+    "address": (0.36, 0.540, 0.95, 0.675),
+    "license_class": (0.08, 0.78, 0.32, 0.92),  # Mở rộng bao trọn dòng Hạng / Class A1..FE
+    "expiry": (0.18, 0.86, 0.65, 0.98),         # Mở rộng bao trọn dòng Ngày hết hạn / Không thời hạn
+}
+
+
+def _extract_single_pose_fallback_field(
+    rectified_image: np.ndarray,
+    card_type: str,
+    field_name: str,
+) -> str | None:
+    """Trích xuất trường bị thiếu/lỗi bằng Pose-Rectified Fallback trên ảnh đã nắn phẳng 856x540."""
+    norm = _normalize_width(rectified_image)
+    reader = get_shared_easyocr_reader()
+
+    if card_type == "gplx":
+        if field_name == "license_class":
+            box = POSE_FALLBACK_ROIS_GPLX["license_class"]
+            crop = _crop_region(norm, field_name, box)
+            # 1. OCR trực tiếp trên crop mở rộng
+            try:
+                results = reader.readtext(crop)
+                for _, text, _ in results:
+                    c = _normalize_class(text)
+                    if c:
+                        return c
+            except Exception as e:
+                logger.debug(f"Direct crop OCR fallback for license_class failed: {e}")
+
+            # 2. Tiền xử lý dot-matrix
+            try:
+                prepped = _preprocess_dot_matrix(crop)
+                results_prep = reader.readtext(prepped)
+                for _, text, _ in results_prep:
+                    c = _normalize_class(text)
+                    if c:
+                        return c
+            except Exception as e:
+                logger.debug(f"Preprocessed crop OCR fallback for license_class failed: {e}")
+
+            # 3. Baseline extractor trên toàn ảnh norm
+            return extract_gplx_class_baseline(norm)
+
+        elif field_name == "expiry":
+            box = POSE_FALLBACK_ROIS_GPLX["expiry"]
+            crop = _crop_region(norm, field_name, box)
+            try:
+                results = reader.readtext(crop)
+                joined = " ".join(t for _, t, _ in results)
+                tokens = _tokens(joined)
+                if tokens & {"khong", "thoi", "han"}:
+                    return "Không thời hạn"
+                m = DATE_PATTERN.search(joined)
+                if m:
+                    return f"{m.group(1)}/{m.group(2)}/{m.group(3)}"
+                parsed = _parse_date_string(joined)
+                if parsed:
+                    return parsed
+            except Exception as e:
+                logger.debug(f"Crop OCR fallback for expiry failed: {e}")
+
+            return extract_gplx_exp_baseline(norm)
+
+        elif field_name == "license_number":
+            box = POSE_FALLBACK_ROIS_GPLX.get("license_number")
+            if box:
+                try:
+                    crop = _crop_region(norm, field_name, box)
+                    prepped = _preprocess_green_channel(crop)
+                    results = reader.readtext(prepped)
+                    text = " ".join(t for _, t, _ in results)
+                    digits = re.sub(r"\D", "", text.translate(_NUMBER_DIGIT_FIXES))
+                    m = re.search(r"\d{12}", digits) or re.search(r"\d{9,12}", digits)
+                    if m:
+                        return m.group(0)
+                except Exception as e:
+                    logger.debug(f"Crop OCR fallback for license_number failed: {e}")
+            return extract_gplx_lic_baseline(norm)
+
+        else:
+            box = POSE_FALLBACK_ROIS_GPLX.get(field_name)
+            if box:
+                try:
+                    crop = _crop_region(norm, field_name, box)
+                    results = reader.readtext(crop)
+                    if results:
+                        return " ".join(t for _, t, _ in results)
+                except Exception as e:
+                    logger.debug(f"Crop OCR fallback for {field_name} failed: {e}")
+            return _extract_single_baseline_field(norm, "gplx", field_name)
+
+    elif card_type == "cccd":
+        box = POSE_FALLBACK_ROIS_CCCD.get(field_name)
+        if box:
+            try:
+                crop = _crop_region(norm, field_name, box)
+                results = reader.readtext(crop)
+                if results:
+                    raw_text = " ".join(t for _, t, _ in results)
+                    if field_name == "id_number":
+                        c = _clean_id_candidate(raw_text)
+                        if c and len(c) == 12:
+                            return c
+                    elif field_name == "date_of_birth":
+                        m = DATE_PATTERN.search(raw_text)
+                        if m:
+                            return f"{m.group(1)}/{m.group(2)}/{m.group(3)}"
+                        parsed = _parse_date_string(raw_text)
+                        if parsed:
+                            return parsed
+                    elif field_name == "expiry_date":
+                        m = DATE_PATTERN.search(raw_text)
+                        if m:
+                            return f"{m.group(1)}/{m.group(2)}/{m.group(3)}"
+                        parsed = _parse_date_string(raw_text)
+                        if parsed:
+                            return parsed
+                    return raw_text
+            except Exception as e:
+                logger.debug(f"Crop OCR fallback for CCCD {field_name} failed: {e}")
+        return _extract_single_baseline_field(norm, "cccd", field_name)
+
+    return None
+
+
 def extract_adaptive_pipeline_e(
     rectified_image: np.ndarray,
     yolo_crop: np.ndarray,
@@ -365,11 +513,18 @@ def extract_adaptive_pipeline_e(
     is_fast = (str(mode).lower() == "fast")
 
     # Bước 1: Trích xuất chính trên ảnh Rectified bằng Calibrated ROIs (lấy cả trường sạch và chuỗi thô)
+    needs_review_flags: dict[str, bool] = {}
     if card_type == "cccd":
         initial_fields, initial_raw_fields = extract_calibrated_cccd_fields_with_raw(rectified_image, fast_mode=is_fast)
         validators = CCCD_VALIDATORS
     else:
-        initial_fields, initial_raw_fields = extract_calibrated_gplx_fields_with_raw(rectified_image, fast_mode=is_fast)
+        gplx_res = extract_calibrated_gplx_fields_with_metadata(rectified_image, fast_mode=is_fast)
+        if len(gplx_res) == 3:
+            initial_fields, initial_raw_fields, gplx_review = gplx_res
+            needs_review_flags = dict(gplx_review)
+        else:
+            initial_fields, initial_raw_fields = gplx_res[0], gplx_res[1]
+            needs_review_flags = {}
         validators = GPLX_VALIDATORS
 
     final_fields = dict(initial_fields)
@@ -415,18 +570,16 @@ def extract_adaptive_pipeline_e(
                 fallback_used[fld] = True
                 logger.debug(f"Triggering field fallback for '{fld}' (initial_valid=False, has_value={bool(val)})")
 
-                # Fallback: Trích xuất từ YOLO Crop qua baseline extractor
-                # Guard: yolo_crop có thể là None trong pipeline Pose (không có YOLO Detection)
-                if yolo_crop is None:
-                    logger.debug(
-                        f"Fallback for field '{fld}' skipped: yolo_crop is None (Pose pipeline)."
-                    )
-                    valid_flags[fld] = False
-                    fallback_used[fld] = False
-                    fallback_sources[fld] = "rectified" if val else "unextracted"
-                    total_fallbacks -= 1  # Không tính là một lần fallback thực sự
-                    continue
-                recovered_val = _extract_single_baseline_field(yolo_crop, card_type, fld)
+                # Fallback: Trích xuất có kiểm soát (tối đa 1 lần retry/trường)
+                # Nếu có yolo_crop: dùng legacy YOLO crop baseline
+                # Nếu yolo_crop là None (Pose-only pipeline): kích hoạt Pose-Rectified OCR Fallback trên rectified_image
+                if yolo_crop is not None:
+                    recovered_val = _extract_single_baseline_field(yolo_crop, card_type, fld)
+                    source_tag = "yolo_crop_baseline"
+                else:
+                    logger.debug(f"Triggering Pose-Rectified OCR fallback for '{fld}' on rectified image")
+                    recovered_val = _extract_single_pose_fallback_field(rectified_image, card_type, fld)
+                    source_tag = "pose_rectified_fallback"
 
                 # Làm sạch giá trị fallback nếu cần
                 cleaned_recovered = recovered_val
@@ -434,29 +587,52 @@ def extract_adaptive_pipeline_e(
                     cleaned_recovered, _, _ = clean_full_name(recovered_val)
                 elif fld == "place_of_origin":
                     cleaned_recovered, _, _ = clean_place_of_origin(recovered_val)
-                elif fld in ("residence", "address"):
+                elif fld == "residence":
                     cleaned_recovered, _, _ = clean_residence(recovered_val)
+                elif fld == "address":
+                    cleaned_recovered, _, _ = clean_gplx_address(recovered_val)
+                elif fld == "license_class" and recovered_val:
+                    cleaned_recovered = _normalize_class(recovered_val)
 
                 if validator(cleaned_recovered):
                     final_fields[fld] = cleaned_recovered
                     if not final_raw_fields.get(fld):
                         final_raw_fields[fld] = recovered_val
                     valid_flags[fld] = True
-                    fallback_sources[fld] = "yolo_crop_baseline"
+                    fallback_sources[fld] = source_tag
                     successful_fallbacks += 1
-                    logger.debug(f"Field fallback SUCCEEDED for '{fld}'")
+                    logger.debug(f"Field fallback SUCCEEDED for '{fld}' via {source_tag}")
                 else:
-                    # Nếu vẫn không đạt validator, giữ giá trị tốt hơn giữa val và recovered_val
-                    final_fields[fld] = cleaned_recovered or val
+                    # Nếu fallback không đạt validator, giữ giá trị ban đầu sạch hơn
+                    # Chỉ gán cleaned_recovered nếu ban đầu val rỗng và cleaned_recovered không nhiễm nhãn
+                    if not val and cleaned_recovered and not has_label_contamination(fld, cleaned_recovered):
+                        final_fields[fld] = cleaned_recovered
+                    else:
+                        final_fields[fld] = val
                     valid_flags[fld] = False
                     fallback_sources[fld] = "failed"
+                    needs_review_flags[fld] = True
 
-    # Bước 3: Xác định tính sạch (clean) và đảm bảo không cho valid=True nếu bị nhiễm nhãn
+    # Bước 3: Đảm bảo làm sạch toàn bộ final_fields và xác định tính sạch (clean)
+    if "place_of_origin" in final_fields and final_fields["place_of_origin"]:
+        cleaned_orig, _, _ = clean_place_of_origin(final_fields["place_of_origin"])
+        if cleaned_orig:
+            final_fields["place_of_origin"] = cleaned_orig
+    if "residence" in final_fields and final_fields["residence"]:
+        cleaned_res, _, _ = clean_residence(final_fields["residence"])
+        if cleaned_res:
+            final_fields["residence"] = cleaned_res
+    if "address" in final_fields and final_fields["address"]:
+        cleaned_addr, _, _ = clean_gplx_address(final_fields["address"])
+        if cleaned_addr:
+            final_fields["address"] = cleaned_addr
+
     for fld, val in final_fields.items():
         is_clean = not has_label_contamination(fld, val)
         clean_flags[fld] = is_clean
         if not is_clean:
             valid_flags[fld] = False
+            needs_review_flags[fld] = True
 
     return ExtractionResult(
         fields=final_fields,
@@ -465,6 +641,7 @@ def extract_adaptive_pipeline_e(
         fallback_sources=fallback_sources,
         raw_fields=final_raw_fields,
         clean_flags=clean_flags,
+        needs_review_flags=needs_review_flags,
         total_fallbacks=total_fallbacks,
         successful_fallbacks=successful_fallbacks,
     )

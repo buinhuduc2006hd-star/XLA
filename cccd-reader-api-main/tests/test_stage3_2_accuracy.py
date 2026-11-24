@@ -156,11 +156,11 @@ class TestStage32Metrics(unittest.TestCase):
 class TestStage32FieldLevelFallback(unittest.TestCase):
     """Kiểm thử cơ chế Field-Level Fallback có kiểm soát."""
 
-    @patch("services.adaptive_extractor.extract_calibrated_cccd_fields")
+    @patch("services.adaptive_extractor.extract_calibrated_cccd_fields_with_raw")
     @patch("services.adaptive_extractor._extract_single_baseline_field")
     def test_field_fallback_bounded_retry(self, mock_baseline_single, mock_calibrated):
         # Giả lập trích xuất ban đầu: thiếu date_of_birth và id_number sai định dạng
-        mock_calibrated.return_value = {
+        fake_fields = {
             "id_number": "123",  # Không hợp lệ
             "full_name": "VŨ NGỌC BẢO",  # Hợp lệ
             "date_of_birth": None,  # Thiếu
@@ -170,6 +170,7 @@ class TestStage32FieldLevelFallback(unittest.TestCase):
             "residence": "Thôn Bích Đông, Nam Chính, Nam Sách, Hải Dương",
             "expiry_date": "27/03/2031",
         }
+        mock_calibrated.return_value = (fake_fields, dict(fake_fields))
 
         # Giả lập baseline single field trích xuất thành công DOB
         def fake_baseline(crop, ctype, fld):

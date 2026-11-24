@@ -284,6 +284,7 @@ def process_document_pose(
         is_clean = ocr_result.clean_flags.get(fld, True)
         raw_val = ocr_result.raw_fields.get(fld)
         src = ocr_result.fallback_sources.get(fld, "pose_rectified" if val else "unextracted")
+        needs_rev = getattr(ocr_result, "needs_review_flags", {}).get(fld, False)
         fields_dict[fld] = FieldValue(
             value=val,
             raw_value=raw_val,
@@ -291,6 +292,7 @@ def process_document_pose(
             clean=is_clean,
             confidence=None,
             source=src or "pose_rectified",
+            needs_review=needs_rev,
         )
         validation_dict[fld] = is_valid
         if fld not in raw_ocr_dict:
