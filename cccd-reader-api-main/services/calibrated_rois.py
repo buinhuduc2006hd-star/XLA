@@ -151,23 +151,80 @@ def _preprocess_gplx_name(crop: np.ndarray) -> np.ndarray:
     return clahe.apply(gray)
 
 
-def _parse_date_with_calendar_check(text: str) -> str | None:
-    """Trích xuất và kiểm định ngày tháng bằng lịch thực tế (ngăn chặn sinh dữ liệu sai)."""
+def _parse_date_with_calendar_check(text: str | None) -> str | None:
+    """Trích xuất và kiểm định ngày tháng bằng lịch thực tế (ngày 1-31, tháng 1-12, năm 1900-2025)."""
     if not text:
         return None
-    d = _parse_date_string(text)
-    if d:
-        return d
-    # Thử regex linh hoạt cho các trường hợp dấu / bị OCR nhầm thành 1, |, hoặc l
-    m = re.search(r"\b(\d{2})[./\-|1l](\d{2})[./\-|](\d{4})\b", text)
-    if m:
+    # Loại bỏ các từ bleed như VIỆT NAM, VIETNAM, Nam, Nữ, Nationality
+    t_clean = re.sub(
+        r"\b(?:VI[EỆÊ\w]*\s*NAM|VIETNAM|Nationality|Quốc\s*tịch|Date\s*of\s*birth|Ng[aà]y\s*sinh)\b",
+        "",
+        text,
+        flags=re.IGNORECASE,
+    ).strip()
+
+    # 1. Chuẩn hóa khoảng trắng quanh dấu phân cách
+    t_clean = re.sub(r"(\d)\s+[/.\-]\s*(\d)", r"\1/\2", t_clean)
+    t_clean = re.sub(r"(\d)\s*[/.\-]\s+(\d)", r"\1/\2", t_clean)
+
+    # 2. Hai dấu phân cách: DD/MM/YYYY (hỗ trợ phân cách OCR lỗi: /, ., -, |, l, 1, :)
+    m2 = re.search(r"\b(\d{1,2})[/.\-|:l1](\d{1,2})[/.\-|:l1](\d{4})\b", t_clean)
+    if m2:
+        d_str, m_str, y_str = m2.groups()
         try:
-            d_i, m_i, y_i = int(m.group(1)), int(m.group(2)), int(m.group(3))
-            dt = datetime(y_i, m_i, d_i)
-            if 1900 <= y_i <= 2100:
+            d, m, y = int(d_str), int(m_str), int(y_str)
+            if 1900 <= y <= 2025 and 1 <= m <= 12 and 1 <= d <= 31:
+                dt = datetime(y, m, d)
                 return dt.strftime("%d/%m/%Y")
         except ValueError:
             pass
+
+    # 3. Một dấu phân cách khuyết: DD/MMYYYY hoặc DDMM/YYYY
+    m1a = re.search(r"\b(\d{2})[/.\-|:l1](\d{2})(\d{4})\b", t_clean)
+    if m1a:
+        d_str, m_str, y_str = m1a.groups()
+        try:
+            d, m, y = int(d_str), int(m_str), int(y_str)
+            if 1900 <= y <= 2025 and 1 <= m <= 12 and 1 <= d <= 31:
+                dt = datetime(y, m, d)
+                return dt.strftime("%d/%m/%Y")
+        except ValueError:
+            pass
+
+    m1b = re.search(r"\b(\d{2})(\d{2})[/.\-|:l1](\d{4})\b", t_clean)
+    if m1b:
+        d_str, m_str, y_str = m1b.groups()
+        try:
+            d, m, y = int(d_str), int(m_str), int(y_str)
+            if 1900 <= y <= 2025 and 1 <= m <= 12 and 1 <= d <= 31:
+                dt = datetime(y, m, d)
+                return dt.strftime("%d/%m/%Y")
+        except ValueError:
+            pass
+
+    # 4. 8 chữ số liền nhau DDMMYYYY
+    for m8 in re.finditer(r"\b(\d{2})(\d{2})(\d{4})\b", t_clean):
+        d_str, m_str, y_str = m8.groups()
+        try:
+            d, m, y = int(d_str), int(m_str), int(y_str)
+            if 1900 <= y <= 2025 and 1 <= m <= 12 and 1 <= d <= 31:
+                dt = datetime(y, m, d)
+                return dt.strftime("%d/%m/%Y")
+        except ValueError:
+            continue
+
+    # 5. Fallback _parse_date_string nếu nằm trong dải năm 1900-2025
+    parsed = _parse_date_string(t_clean)
+    if parsed:
+        parts = parsed.split("/")
+        if len(parts) == 3:
+            try:
+                y = int(parts[2])
+                if 1900 <= y <= 2025:
+                    return parsed
+            except ValueError:
+                pass
+
     return None
 
 
@@ -673,37 +730,72 @@ def extract_calibrated_cccd_fields(
 
 
 _RE_GPLX_LIC_LABEL = re.compile(
-    r"^\s*(?:S[oôóòõọơớwul90]\s*[/:\-\\_|;]*\s*N[o0oôó][:\-\\_|;]*|[Nn][o0][:\-\\_|;]+|S[oôóòõọơớwul90][:\-\\_|;]*)\s*",
+    r"^\s*(?:"
+    r"S[oôóòõọơớwul90\d]\s*[/:\-\\_|;]*\s*(?:N[o0oôó]|Nu|ND|So)[/:\-\\_|;]*"
+    r"|[Nn][o0][:\-\\_|;]+"
+    r"|S[oôóòõọơớwul90][:\-\\_|;]*"
+    r"|5[028]\s*[/:\-\\_|;]*\s*(?:N[o0oôó]|Nu|ND|So)?[:\-\\_|;]*"
+    r")\s*",
     re.IGNORECASE,
 )
 
 
 def _extract_gplx_license_from_text(raw_text: str | None) -> str | None:
+    """Trích xuất Số GPLX độc lập boundary-aware, không cắt bừa 12 số đầu từ chuỗi dài."""
     if not raw_text:
         return None
+    # 1. Tách nhãn ở đầu dòng
     text_after_label = _RE_GPLX_LIC_LABEL.sub("", raw_text).strip()
+    # Loại bỏ token nhãn rác ở đuôi (vd: "Nu:", "No:", "27/03/2006")
+    text_after_label = re.sub(
+        r"\s*(?:Nu|No|N0|ND|DOB|\d{2}/\d{2}/\d{4})[:\-\\_|;]*\s*$",
+        "",
+        text_after_label,
+        flags=re.IGNORECASE,
+    ).strip()
+
+    # 2. Ưu tiên khớp cụm 12 số độc lập theo word boundary trên các token
+    tokens = re.split(r"[\s,;]+", text_after_label)
+    for tok in tokens:
+        tok_clean = re.sub(r"^[^\w]+|[^\w]+$", "", tok)
+        tok_digits = re.sub(r"\D", "", tok_clean.translate(_NUMBER_DIGIT_FIXES))
+        if len(tok_digits) == 12:
+            return tok_digits
+        if len(tok_digits) == 14 and tok_digits.startswith(("50", "52", "58")):
+            return tok_digits[2:]
+        if len(tok_digits) == 15 and tok_digits.startswith(("500", "520", "580")):
+            return tok_digits[3:]
+        if len(tok_digits) == 13 and tok_digits.startswith(("0", "5")):
+            return tok_digits[1:]
+
+    # 3. Khớp trên toàn bộ chuỗi đã lọc
     digits = re.sub(r"\D", "", text_after_label.translate(_NUMBER_DIGIT_FIXES))
-    # 1. Khớp chính xác cụm 12 chữ số độc lập
-    m12 = re.search(r"\b\d{12}\b", digits)
-    if m12:
-        return m12.group(0)
     if len(digits) == 12:
         return digits
-    # 2. Khớp chính xác cụm 9 chữ số (GPLX phôi giấy cũ)
-    m9 = re.search(r"\b\d{9}\b", digits)
-    if m9:
-        return m9.group(0)
+    if len(digits) == 14 and digits.startswith(("50", "52", "58")):
+        return digits[2:]
+    if len(digits) == 15 and digits.startswith(("500", "520", "580")):
+        return digits[3:]
+    if len(digits) == 13 and digits.startswith(("0", "5")):
+        return digits[1:]
+
+    # 4. Hỗ trợ GPLX 9 số cũ nếu có token 9 số độc lập
+    for tok in tokens:
+        tok_digits = re.sub(r"\D", "", tok.translate(_NUMBER_DIGIT_FIXES))
+        if len(tok_digits) == 9:
+            return tok_digits
     if len(digits) == 9:
         return digits
+
     return None
 
 
-_RE_LA_GPLX_NAME_ANCHOR = re.compile(r"\b(?:H[oọ]\s*t[eê]n|Full\s*name|Full\s*Dere|Full\s*pame|H[oọ]|t[eê]n)\b", re.IGNORECASE)
-_RE_LA_GPLX_DOB_ANCHOR = re.compile(r"\b(?:Ng[aà]y\s*sinh|Date\s*of\s*birth|Dete\s*of|0f\s*Birth|Date\s*0f|Date\s*of)\b", re.IGNORECASE)
-_RE_LA_GPLX_NAT_ANCHOR = re.compile(r"\b(?:Qu[oôó]c\s*t[ií]ch|Nationality|Natiopality|VI[EỆÊ]T\s*NAM|VILTNAM)\b", re.IGNORECASE)
-_RE_LA_GPLX_ADDR_ANCHOR = re.compile(r"\b(?:N[oơ]i\s*c[uư]\s*tr[uú]|Address|Addres|Addtess|Zởress|c[uư]\s*tr[uú]|Nai\s*cu|1cu|ưúAddress)\b", re.IGNORECASE)
+_RE_LA_GPLX_NAME_ANCHOR = re.compile(r"\b(?:H[oọ]\s*t[eê]n|Full\s*name|Full\s*Dere|Full\s*pame|Full\s*Datne|Full\s*barnc|Full\s*neine|Ho\s*ten|Họ\s*và\s*tên)\b", re.IGNORECASE)
+_RE_LA_GPLX_DOB_ANCHOR = re.compile(r"\b(?:Ng[aà]y\s*sinh|Date\s*of\s*birth|Dete\s*of|0f\s*Birth|Date\s*0f|Date\s*of|Dete\s*of\s*Burtb|Dutc\s*of\s*Binth|Dae\s*0\?\s*Bunn|Dre\s*ol\s*Bra|Date\s*of\s*Buth|sinh\s*Dete)\b", re.IGNORECASE)
+_RE_LA_GPLX_NAT_ANCHOR = re.compile(r"\b(?:Qu[oôó]c\s*t[ií]ch|Nationality|Natiopality|Nononaluty|Nataonlity|Nznonality|VI[EỆÊ]T\s*NAM|VILTNAM|VIETNAM|VIGTNAM|VIGINAM)\b", re.IGNORECASE)
+_RE_LA_GPLX_ADDR_ANCHOR = re.compile(r"\b(?:N[oơ]i\s*c[uư]\s*tr[uú]|Address|Addres|Addrcss|Addtess|Zởress|c[uư]\s*tr[uú]|Nai\s*cu|1cu|ưúAddress|Nol\s*cu\s*uu|Noi\s*cu\s*uu|Nui\s*\(u\s*ưÚ)\b", re.IGNORECASE)
 _RE_LA_GPLX_BOTTOM_ANCHOR = re.compile(
-    r"\b(?:ng[aàá]y|date|month|th[aá]ng|thang|n[aăâ]m|year|ear|202\d|GI[AÁ]M\s*Đ?ỐC|GLIM|CLAM|PH[OÓ]|SỞ|GTVT|CỤC|KÝ|SIGN|DOC|Het\s*Dveng|Hat\s*Dvong|2614|06\s*n|Aya1Mate|\?Othan|moni|doic|Fsui|ndurfrar)\b",
+    r"\b(?:ng[aàá]y|date|month|th[aá]ng|thang|n[aăâ]m|year|ear|202\d|GI[AÁ]M\s*Đ?ỐC|GLIM|CLAM|PH[OÓ]|SỞ|GTVT|CỤC|KÝ|SIGN|DOC|Het\s*Dveng|Hat\s*Dvong|2614|06\s*n|Aya1Mate|\?Othan|moni|doic|Fsui|ndurfrar|ruo\s*ouMiDoc|Fo\s*ciM\s*DoC|FBOCLGI|TEO\s*GLM|sontk|hanc|man|Hạng|Class)\b",
     re.IGNORECASE,
 )
 _RE_LA_GPLX_LIC_NUM_NOISE = re.compile(r"\b(?:\d{12}|\d{9,11}|S[oôó0]\s*(?:[/:\-\\_|]*\s*)?(?:No|N0|NO|SW|SỔ|SO)|S[oôó0]l\s*NO)\b", re.IGNORECASE)
@@ -713,9 +805,9 @@ def extract_gplx_layout_aware(
     norm_img: np.ndarray,
     reader: Any | None = None,
 ) -> tuple[dict[str, str | None], dict[str, str | None]]:
-    """Trích xuất 3 trường GPLX (Số GPLX, Họ và tên, Nơi cư trú) bằng Dynamic Info Block OCR (Anchor-Based)."""
+    """Trích xuất các trường GPLX (Số GPLX, Họ tên, Ngày sinh, Nơi cư trú) bằng Dynamic Info Block OCR (Anchor-Based)."""
     h, w = norm_img.shape[:2]
-    y1, y2 = int(0.18 * h), int(0.78 * h)
+    y1, y2 = int(0.18 * h), int(0.92 * h)
     x1, x2 = int(0.25 * w), int(0.98 * w)
     info_block = norm_img[y1:y2, x1:x2]
 
@@ -750,14 +842,14 @@ def extract_gplx_layout_aware(
             "xmid": (bx_min + bx_max) / 2.0,
         })
 
-    cleaned_res: dict[str, str | None] = {"license_number": None, "full_name": None, "address": None}
-    raw_res: dict[str, str | None] = {"license_number": None, "full_name": None, "address": None}
+    cleaned_res: dict[str, str | None] = {"license_number": None, "full_name": None, "date_of_birth": None, "address": None}
+    raw_res: dict[str, str | None] = {"license_number": None, "full_name": None, "date_of_birth": None, "address": None}
 
-    # 1. Số GPLX: tìm box ở dải ymid 0.27 - 0.38
+    # 1. Số GPLX: tìm box ở dải ymid 0.25 - 0.38
     for b in boxes:
-        if 0.27 <= b["ymid"] <= 0.38 and b["xmax"] >= 0.48:
+        if 0.25 <= b["ymid"] <= 0.38 and b["xmax"] >= 0.45:
             lic_cand = _extract_gplx_license_from_text(b["text"])
-            if lic_cand and len(lic_cand) == 12:
+            if lic_cand and len(lic_cand) in (9, 12):
                 cleaned_res["license_number"] = lic_cand
                 raw_res["license_number"] = b["text"]
                 break
@@ -786,7 +878,7 @@ def extract_gplx_layout_aware(
         if 0.49 <= ymid <= 0.68 and xmid < 0.58 and _RE_LA_GPLX_ADDR_ANCHOR.search(txt):
             if addr_anchor_box is None or ymid > addr_anchor_box["ymid"]:
                 addr_anchor_box = b
-        if ymid >= 0.63 and _RE_LA_GPLX_BOTTOM_ANCHOR.search(txt):
+        if ymid >= 0.635 and _RE_LA_GPLX_BOTTOM_ANCHOR.search(txt):
             if bottom_anchor_box is None or b["ymin"] < bottom_anchor_box["ymin"]:
                 bottom_anchor_box = b
 
@@ -816,7 +908,18 @@ def extract_gplx_layout_aware(
             cleaned_res["full_name"] = cl_dyn_name
             raw_res["full_name"] = raw_dyn_name
 
-    # 3. Dynamic Nơi cư trú
+    # 3. Dynamic Ngày sinh
+    y_min_dob = (dob_anchor_box["ymin"] - 0.02) if dob_anchor_box else 0.38
+    y_max_dob = (nat_anchor_box["ymin"] + 0.015) if nat_anchor_box else 0.52
+    for b in boxes:
+        if y_min_dob <= b["ymid"] <= y_max_dob and b["xmid"] >= 0.50:
+            d_cand = _parse_date_with_calendar_check(b["text"])
+            if d_cand:
+                cleaned_res["date_of_birth"] = d_cand
+                raw_res["date_of_birth"] = b["text"]
+                break
+
+    # 4. Dynamic Nơi cư trú
     if addr_anchor_box:
         y_min_addr = addr_anchor_box["ymin"] - 0.01
         x_min_first_line = addr_anchor_box["xmax"] - 0.02
@@ -825,9 +928,9 @@ def extract_gplx_layout_aware(
         x_min_first_line = 0.48
 
     if bottom_anchor_box:
-        y_max_addr = bottom_anchor_box["ymin"] + 0.015
+        y_max_addr = min(0.645, bottom_anchor_box["ymin"] + 0.01)
     else:
-        y_max_addr = 0.69
+        y_max_addr = 0.645
 
     addr_candidate_boxes = []
     for b in boxes:
@@ -840,7 +943,7 @@ def extract_gplx_layout_aware(
             continue
         if _RE_LA_GPLX_NAT_ANCHOR.search(txt) and ymid < 0.57:
             continue
-        if _RE_LA_GPLX_BOTTOM_ANCHOR.search(txt) and ymid > 0.64:
+        if _RE_LA_GPLX_BOTTOM_ANCHOR.search(txt) and ymid >= 0.635:
             continue
         if _RE_LA_GPLX_ADDR_ANCHOR.search(txt) and b["xmin"] < 0.55:
             continue
@@ -854,7 +957,7 @@ def extract_gplx_layout_aware(
 
         addr_candidate_boxes.append(b)
 
-    lines = _cluster_boxes_into_lines(addr_candidate_boxes, y_threshold=0.035)
+    lines = _cluster_boxes_into_lines(addr_candidate_boxes, y_threshold=0.028)
     lines.sort(key=lambda line: sum(b["ymid"] for b in line) / len(line))
 
     ordered_tokens = []
@@ -874,135 +977,33 @@ def extract_gplx_layout_aware(
     return cleaned_res, raw_res
 
 
-def extract_calibrated_gplx_fields_with_raw(
-    image: np.ndarray,
-    fast_mode: bool = False,
-) -> tuple[dict[str, str | None], dict[str, str | None]]:
-    """Trích xuất trường GPLX trả về cả trường đã làm sạch và chuỗi OCR thô nguyên bản."""
-    norm_image = _normalize_width(image)
+def _select_dob_candidate(
+    static_val: str | None,
+    static_raw: str | None,
+    dyn_val: str | None,
+    dyn_raw: str | None,
+) -> tuple[str | None, str | None, bool]:
+    """Lựa chọn candidate tối ưu cho Ngày sinh GPLX."""
+    s_clean = _parse_date_with_calendar_check(static_val or static_raw)
+    d_clean = _parse_date_with_calendar_check(dyn_val or dyn_raw)
 
-    # 1. Số GPLX: dùng kênh Green để tương phản tối đa chữ đỏ
-    def _is_valid_lic(val: str) -> bool:
-        c = _extract_gplx_license_from_text(val)
-        return bool(c and len(c) in (9, 12))
+    s_valid = s_clean is not None
+    d_valid = d_clean is not None
 
-    lic_cand: OcrCandidate = _ocr_region_smart(
-        norm_image,
-        "license_number",
-        RECTIFIED_BOX_GPLX_LICENSE_NUMBER,
-        validator=_is_valid_lic,
-        custom_preprocessor=_preprocess_green_channel,
-        fast_mode=fast_mode,
-        return_candidate=True,
-    )
-    raw_lic = " ".join(lic_cand.parts) if lic_cand.parts else None
-    license_number = _extract_gplx_license_from_text(raw_lic)
-
-    # 2. Họ và tên: sử dụng custom_preprocessor=_preprocess_gplx_name để làm rõ dấu tiếng Việt
-    name_cand: OcrCandidate = _ocr_region_smart(
-        norm_image,
-        "full_name",
-        RECTIFIED_BOX_GPLX_FULL_NAME,
-        custom_preprocessor=_preprocess_gplx_name,
-        fast_mode=fast_mode,
-        return_candidate=True,
-    )
-    raw_full_name = " ".join(name_cand.parts) if name_cand.parts else None
-    full_name, _, _ = clean_full_name(raw_full_name, lines=name_cand.lines)
-
-    # 3. Ngày sinh
-    def _is_valid_dob(val: str) -> bool:
-        return DATE_PATTERN.search(val) is not None or _parse_date_string(val) is not None
-
-    dob_cand: OcrCandidate = _ocr_region_smart(
-        norm_image,
-        "date_of_birth",
-        RECTIFIED_BOX_GPLX_DATE_OF_BIRTH,
-        validator=_is_valid_dob,
-        fast_mode=fast_mode,
-        return_candidate=True,
-    )
-    raw_dob = " ".join(dob_cand.parts) if dob_cand.parts else None
-    date_of_birth = None
-    joined_dob = raw_dob or ""
-    m = DATE_PATTERN.search(joined_dob)
-    if m:
-        date_of_birth = f"{m.group(1)}/{m.group(2)}/{m.group(3)}"
-    else:
-        date_of_birth = _parse_date_string(joined_dob)
-
-    # 4. Quốc tịch
-    nat_cand: OcrCandidate = _ocr_region_smart(
-        norm_image,
-        "nationality",
-        RECTIFIED_BOX_GPLX_NATIONALITY,
-        fast_mode=fast_mode,
-        return_candidate=True,
-    )
-    raw_nationality = " ".join(nat_cand.parts) if nat_cand.parts else None
-    nationality = "Việt Nam" if any("VIET" in p.upper() or "NAM" in p.upper() for p in nat_cand.parts) else None
-
-    # 5. Địa chỉ: dùng clean_gplx_address chuyên biệt cho thẻ PET
-    addr_cand: OcrCandidate = _ocr_region_smart(
-        norm_image,
-        "address",
-        RECTIFIED_BOX_GPLX_ADDRESS,
-        fast_mode=fast_mode,
-        return_candidate=True,
-    )
-    raw_address = " ".join(addr_cand.parts) if addr_cand.parts else None
-    address, _, _ = clean_gplx_address(raw_address, lines=addr_cand.lines)
-
-    # 6. Hạng bằng (tiền xử lý dot-matrix + chuẩn hóa token Al -> A1)
-    def _is_valid_class(val: str) -> bool:
-        return _normalize_class(val) is not None
-
-    class_cand: OcrCandidate = _ocr_region_smart(
-        norm_image,
-        "license_class",
-        RECTIFIED_BOX_GPLX_CLASS,
-        validator=_is_valid_class,
-        min_confidence=0.15,  # Hạ ngưỡng để bắt ký tự in mờ
-        custom_preprocessor=_preprocess_dot_matrix,
-        fast_mode=fast_mode,
-        return_candidate=True,
-    )
-    raw_class = " ".join(class_cand.parts) if class_cand.parts else None
-    license_class = None
-    for p in class_cand.parts:
-        c = _normalize_class(p)
-        if c:
-            license_class = c
-            break
-    if not license_class and class_cand.parts:
-        license_class = _normalize_class(" ".join(class_cand.parts))
-
-    # 7. Ngày hết hạn: Hỗ trợ "Không thời hạn" và ngày cụ thể
-    def _is_valid_exp(val: str) -> bool:
-        toks = _tokens(val)
-        return bool(toks & {"khong", "thoi", "han"}) or DATE_PATTERN.search(val) is not None
-
-    exp_cand: OcrCandidate = _ocr_region_smart(
-        norm_image,
-        "expiry",
-        RECTIFIED_BOX_GPLX_EXPIRES,
-        validator=_is_valid_exp,
-        min_confidence=0.15,
-        fast_mode=fast_mode,
-        return_candidate=True,
-    )
-    raw_expiry = " ".join(exp_cand.parts) if exp_cand.parts else None
-    expiry = None
-    joined_exp = raw_expiry or ""
-    tokens_exp = _tokens(joined_exp)
-    if tokens_exp & {"khong", "thoi", "han"}:
-        expiry = "Không thời hạn"
-    else:
-        m = DATE_PATTERN.search(joined_exp)
-        if m:
-            expiry = f"{m.group(1)}/{m.group(2)}/{m.group(3)}"
+    if s_valid and d_valid:
+        if s_clean == d_clean:
+            return s_clean, static_raw or dyn_raw, False
         else:
-            expiry = _parse_date_string(joined_exp)
+            return d_clean, dyn_raw, True
+
+    if d_valid and not s_valid:
+        return d_clean, dyn_raw, False
+
+    if s_valid and not d_valid:
+        return s_clean, static_raw, False
+
+    return d_clean or s_clean or dyn_val or static_val, dyn_raw or static_raw, True
+
 
 def _select_license_candidate(
     static_val: str | None,
@@ -1183,13 +1184,7 @@ def extract_calibrated_gplx_fields_with_metadata(
         return_candidate=True,
     )
     raw_dob = " ".join(dob_cand.parts) if dob_cand.parts else None
-    date_of_birth = None
-    joined_dob = raw_dob or ""
-    m = DATE_PATTERN.search(joined_dob)
-    if m:
-        date_of_birth = f"{m.group(1)}/{m.group(2)}/{m.group(3)}"
-    else:
-        date_of_birth = _parse_date_string(joined_dob)
+    date_of_birth = _parse_date_with_calendar_check(raw_dob)
 
     # 4. Quốc tịch
     nat_cand: OcrCandidate = _ocr_region_smart(
@@ -1291,6 +1286,13 @@ def extract_calibrated_gplx_fields_with_metadata(
             dyn_clean.get("full_name"), dyn_raw.get("full_name"),
         )
         needs_review["full_name"] = name_review
+
+        # Ngày sinh
+        date_of_birth, raw_dob, dob_review = _select_dob_candidate(
+            date_of_birth, raw_dob,
+            dyn_clean.get("date_of_birth"), dyn_raw.get("date_of_birth"),
+        )
+        needs_review["date_of_birth"] = dob_review
 
         # Địa chỉ
         address, raw_address, addr_review = _select_address_candidate(

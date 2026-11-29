@@ -421,9 +421,9 @@ _RE_GPLX_ADDR_PREFIX = re.compile(
 _RE_GPLX_ADDR_SUFFIX = re.compile(
     r"(?:\s*[,/|\-\\_]*\s*(?:"
     r"(?:I?date|ngày|ngay|ndra|ndurfrar|Dvuriv|Drone)\s*.*"
-    r"|(?:onth|month|thazamo|ZOthang|20thang|\d{1,2}thang|moni|nmntk|:?hane|#on\d)\b.*"
-    r"|(?:n[aăâ]m\s*\)?[a-z]*\s*20\d{2}|year\s*20\d{2}|nẳmhear\s*20\d{2}|nâm\s*\)\s*ear\s*20\d{2}|\)cur\s*20\d{2}|202\d|#đ\+\)aar)\b.*"
-    r"|(?:KT\.?\s*GI[AÁ]M\s*Đ[OỐ]C|GI[AÁ]M\s*Đ[OỐ]C|PH[OÓ]\s*GI[AÁ]M\s*Đ[OỐ]C|KI\s*GLIM\s*Đ[OỚ]C|KT\s*CUM\s*D[OỐ6]C|PHO\s*GIM\s*Đ[OỐ]C|KI\s*DOC|DOC|CUM\s*DOC|Kl\s*Doc|KT\s*CUM|MI\s*DOc|doic|Fsui)\b.*"
+    r"|(?:onth|month|thazamo|ZOthang|20thang|\d{1,2}thang|moni|nmntk|:?hane|#on\d|sontk|hanc)\b.*"
+    r"|(?:n[ăâằẳẵ][mr]\s*\)?[a-z]*\s*20\d{2}|year\s*20\d{2}|nẳmhear\s*20\d{2}|nâm\s*\)\s*ear\s*20\d{2}|\)cur\s*20\d{2}|202\d|#đ\+\)aar|\)vor802\d|\)zar202\d|\d{1,2}\s*n[aăâằẳẵ][mr]|<ar)\b.*"
+    r"|(?:KT\.?\s*GI[AÁ]M\s*Đ[OỐ]C|GI[AÁ]M\s*Đ[OỐ]C|PH[OÓ]\s*GI[AÁ]M\s*Đ[OỐ]C|KI\s*GLIM\s*Đ[OỚ]C|KT\s*CUM\s*D[OỐ6]C|PHO\s*GIM\s*Đ[OỐ]C|KI\s*DOC|DOC|CUM\s*DOC|Kl\s*Doc|KT\s*CUM|MI\s*DOc|doic|Fsui|ruo\s*ouMiDoc|Fo\s*ciM\s*DoC|FBOCLGI|TEO\s*GLM|KI\s*GLMM?ĐOC)\b.*"
     r"))+$",
     re.IGNORECASE,
 )
@@ -494,7 +494,7 @@ def clean_gplx_address(
         norm_p = unicodedata.normalize("NFC", p_cl)
         if re.search(r"^\s*(?:VI\w*\s*NAM|Address|Nationality|Quoc\s*tich)\s*$", norm_p, re.IGNORECASE):
             continue
-        if re.search(r"\b(?:202\d|moni|doic|Fsui|ndurfrar|Nationa\w*|N[auo]tiona\w*)\b", norm_p, re.IGNORECASE):
+        if re.search(r"\b(?:202\d|moni|doic|Fsui|ndurfrar|Nationa\w*|N[auo]tiona\w*|ng[aàá]y|th[aá]ng|thang|n[ăâằẳẵ][mr]|\d{1,2}\s*n[aăâằẳẵ][mr]|year|sontk|hanc|GI[AÁ]M\s*Đ?ỐC|PH[OÓ]|GLIM|CLAM|K[IÝ6]|3moo|ruo|<ar)\b", norm_p, re.IGNORECASE):
             continue
 
         parts.append(p_cl)
@@ -639,8 +639,8 @@ def has_label_contamination(field_name: str, text: str | None) -> bool:
         return len(clean_digits) != 12
 
     elif field_name in ("date_of_birth", "expiry_date", "expiry"):
-        # Không được chứa các từ nhãn ngày sinh hay hết hạn
-        if any(w in text_upper for w in ["NGÀY SINH", "DATE OF BIRTH", "CÓ GIÁ TRỊ ĐẾN", "EXPIRY", "EXP"]):
+        # Không được chứa các từ nhãn ngày sinh hay hết hạn hoặc bleed từ quốc tịch / họ tên
+        if any(w in text_upper or w in norm_no_accents for w in ["NGAY SINH", "DATE OF BIRTH", "CO GIA TRI DEN", "EXPIRY", "EXP", "VIET NAM", "VIETNAM", "QUOC TICH", "NATIONALITY"]):
             return True
         return False
 

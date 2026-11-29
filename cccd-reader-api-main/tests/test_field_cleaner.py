@@ -42,6 +42,12 @@ from services.adaptive_extractor import (
     validate_residence,
     validate_address,
     validate_id_number,
+    validate_license_number,
+    validate_date,
+)
+from services.calibrated_rois import (
+    _extract_gplx_license_from_text,
+    _parse_date_with_calendar_check,
 )
 
 
@@ -538,6 +544,88 @@ class TestFieldCleanerSynthetic(unittest.TestCase):
         for raw, expected in cases:
             cleaned, _, is_clean = clean_gplx_address(raw)
             self.assertEqual(cleaned, expected)
+            self.assertTrue(is_clean, f"Failed clean flag for {raw}")
+            self.assertTrue(validate_address(cleaned), f"Failed validation for {cleaned}")
+
+    # -----------------------------------------------------------------------
+    # 29. GPLX License Extraction Boundary-Aware (Tách nhãn 50/No, 52...)
+    # -----------------------------------------------------------------------
+    def test_29_gplx_license_extraction_boundary(self):
+        cases = [
+            ("Số / No: 300248016796", "300248016796"),
+            ("So / No: 790145678912", "790145678912"),
+            ("50300248016796", "300248016796"),
+            ("52300248016796", "300248016796"),
+            ("500300248016796", "300248016796"),
+            ("So: 010198000123", "010198000123"),
+            ("123456789", "123456789"),
+            ("50: 300248016796", "300248016796"),
+        ]
+        for raw, expected in cases:
+            lic = _extract_gplx_license_from_text(raw)
+            self.assertEqual(lic, expected, f"Failed for {raw}")
+            self.assertTrue(validate_license_number(lic), f"Validation failed for {lic}")
+
+    # -----------------------------------------------------------------------
+    # 30. GPLX Calendar Date of Birth Check (Chặn năm 7000, chặn VIETNAM)
+    # -----------------------------------------------------------------------
+    def test_30_gplx_calendar_dob_check(self):
+        # Hợp lệ
+        valid_cases = [
+            ("27/03/2006", "27/03/2006"),
+            ("27/03/2006 VIETNAM", "27/03/2006"),
+            ("15.08.1995", "15/08/1995"),
+            ("01-01-2000", "01/01/2000"),
+            ("19/11/1988", "19/11/1988"),
+        ]
+        for raw, expected in valid_cases:
+            dob = _parse_date_with_calendar_check(raw)
+            self.assertEqual(dob, expected, f"Failed for {raw}")
+            self.assertTrue(validate_date(dob), f"Validation failed for {dob}")
+
+        # Không hợp lệ (năm viễn tưởng, rác nhãn không ngày tháng)
+        invalid_cases = [
+            "17/08/7000",
+            "VIETNAM",
+            "VIỆT NAM",
+            "Nationality",
+            "31/02/2005",
+            "12/13/2000",
+            "17/iu/zuuo VIỆT NAM",
+        ]
+        for raw in invalid_cases:
+            dob = _parse_date_with_calendar_check(raw)
+            self.assertTrue(dob is None or not validate_date(dob), f"Should fail for {raw}, got {dob}")
+
+    # -----------------------------------------------------------------------
+    # 31. GPLX Address Footer Isolation (Lọc triệt để ngày cấp, chữ ký giám đốc)
+    # -----------------------------------------------------------------------
+    def test_31_gplx_address_footer_isolation(self):
+        cases = [
+            (
+                "X. Nam Chính, Nam Sách, Hải Dương, 08 nằr ; <ar",
+                "X. Nam Chính, Nam Sách, Hải Dương",
+            ),
+            (
+                "Xã Phước Kiển, Huyện Nhà Bè, TP. Hồ Chí Minh ruo ouMiDoc",
+                "Xã Phước Kiển, Huyện Nhà Bè, TP. Hồ Chí Minh",
+            ),
+            (
+                "Thị trấn Nam Sách, Hải Dương sontk 06 ndm )vor8024",
+                "Thị trấn Nam Sách, Hải Dương",
+            ),
+            (
+                "Số 45 Lê Lợi, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh Fo ciM DoC",
+                "Số 45 Lê Lợi, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh",
+            ),
+            (
+                "Phường Tân Định, Quận 1, TP. Hồ Chí Minh TEO GLM",
+                "Phường Tân Định, Quận 1, TP. Hồ Chí Minh",
+            ),
+        ]
+        for raw, expected in cases:
+            cleaned, _, is_clean = clean_gplx_address(raw)
+            self.assertEqual(cleaned, expected, f"Failed for {raw}")
             self.assertTrue(is_clean, f"Failed clean flag for {raw}")
             self.assertTrue(validate_address(cleaned), f"Failed validation for {cleaned}")
 

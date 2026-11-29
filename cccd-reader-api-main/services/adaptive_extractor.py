@@ -34,6 +34,8 @@ from services.calibrated_rois import (
     _preprocess_dot_matrix,
     _preprocess_green_channel,
     _ocr_region_smart,
+    _extract_gplx_license_from_text,
+    _parse_date_with_calendar_check,
 )
 from services.field_cleaner import (
     clean_full_name,
@@ -88,12 +90,14 @@ def validate_id_number(val: str | None) -> bool:
 
 
 def validate_license_number(val: str | None) -> bool:
+    """Kiểm tra tính hợp lệ của Số GPLX (đúng 12 hoặc 9 chữ số, không chứa chữ cái)."""
     if not val:
         return False
-    clean = re.sub(r"\D", "", val)
-    if len(clean) != 12:
+    val_clean = val.strip()
+    if any(c.isalpha() for c in val_clean):
         return False
-    if any(c.isalpha() for c in val):
+    clean = re.sub(r"\D", "", val_clean)
+    if len(clean) not in (9, 12):
         return False
     return True
 
@@ -157,11 +161,14 @@ def validate_address(val: str | None) -> bool:
 
 
 def validate_date(val: str | None) -> bool:
+    """Kiểm tra ngày tháng hợp lệ trên lịch (1900-2025) và không nhiễm bẩn nhãn/từ bleed."""
     if not val:
         return False
     if has_label_contamination("date_of_birth", val):
         return False
-    return _parse_date_string(val) is not None
+    if re.search(r"\b(?:VI[EỆÊ\w]*\s*NAM|VIETNAM|Quốc\s*tịch|Nationality)\b", val, re.IGNORECASE):
+        return False
+    return _parse_date_with_calendar_check(val) is not None
 
 
 def validate_gender(val: str | None) -> bool:
@@ -437,13 +444,26 @@ def _extract_single_pose_fallback_field(
                     prepped = _preprocess_green_channel(crop)
                     results = reader.readtext(prepped)
                     text = " ".join(t for _, t, _ in results)
-                    digits = re.sub(r"\D", "", text.translate(_NUMBER_DIGIT_FIXES))
-                    m = re.search(r"\d{12}", digits) or re.search(r"\d{9,12}", digits)
-                    if m:
-                        return m.group(0)
+                    lic = _extract_gplx_license_from_text(text)
+                    if lic:
+                        return lic
                 except Exception as e:
                     logger.debug(f"Crop OCR fallback for license_number failed: {e}")
             return extract_gplx_lic_baseline(norm)
+
+        elif field_name == "date_of_birth":
+            box = POSE_FALLBACK_ROIS_GPLX.get("date_of_birth")
+            if box:
+                try:
+                    crop = _crop_region(norm, field_name, box)
+                    results = reader.readtext(crop)
+                    text = " ".join(t for _, t, _ in results)
+                    dob = _parse_date_with_calendar_check(text)
+                    if dob:
+                        return dob
+                except Exception as e:
+                    logger.debug(f"Crop OCR fallback for date_of_birth failed: {e}")
+            return None
 
         else:
             box = POSE_FALLBACK_ROIS_GPLX.get(field_name)
