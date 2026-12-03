@@ -1,0 +1,44 @@
+{
+  "model_path": "C:\\Users\\bui nhu duc\\XLA\\cccd-reader-api-main\\models\\document_pose\\best.pt",
+  "split": "test",
+  "device": "cpu",
+  "dataset_summary": {
+    "total_test_images": 45,
+    "total_ground_truth_cards": 45,
+    "total_detected_cards": 45,
+    "card_detection_rate_pct": 100.0
+  },
+  "box_metrics": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "mAP50": 0.995,
+    "mAP50_95": 0.8455
+  },
+  "pose_metrics": {
+    "precision": 0.9286,
+    "recall": 0.9286,
+    "mAP50": 0.9396,
+    "mAP50_95": 0.9396
+  },
+  "pck_metrics": {
+    "pck_at_0_01_pct": 10.0,
+    "pck_at_0_02_pct": 27.78,
+    "description": "PCK@alpha là tỷ lệ keypoint có sai số <= alpha * đường chéo thẻ"
+  },
+  "corner_localization_error": {
+    "mean_pixel_error_px": 34.95,
+    "median_pixel_error_px": 21.88,
+    "mean_normalized_error": 0.0525,
+    "pct_corners_within_5px": 5.56,
+    "pct_corners_within_10px": 20.56
+  },
+  "full_four_corners_metric": {
+    "correct_cards_count": 0,
+    "full_four_corners_rate_pct": 0.0,
+    "definition": "Tỷ lệ thẻ mà cả 4 góc đều dự đoán chính xác trong ngưỡng 2% đường chéo thẻ"
+  },
+  "latency_benchmark": {
+    "mean_inference_latency_ms": 39.63,
+    "hardware_device": "cpu"
+  }
+}

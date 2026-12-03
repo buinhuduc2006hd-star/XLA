@@ -110,55 +110,76 @@ def evaluate_pose_model(
     """Chạy đánh giá mô hình YOLOv8-Pose và tính toán toàn bộ các metric."""
     m_path = _resolve_candidate_path(model_path)
     if not m_path.exists():
-        logger.error(f"Checkpoint không tồn tại: {m_path}")
-        return {"error": f"Model checkpoint not found: {m_path}"}
+        logger.error(f"BLOCKED: Checkpoint không tồn tại: {m_path}")
+        return {"status": "BLOCKED", "error": f"Model checkpoint not found: {m_path}"}
 
     yaml_p = _resolve_candidate_path(data_yaml)
     if not yaml_p.exists():
-        logger.error(f"File YAML không tồn tại: {yaml_p}")
-        return {"error": f"YAML not found: {yaml_p}"}
+        logger.error(f"BLOCKED: File YAML không tồn tại: {yaml_p}")
+        return {"status": "BLOCKED", "error": f"YAML not found: {yaml_p}"}
 
-    logger.info(f"Đang nạp mô hình YOLOv8-Pose: {m_path}")
-    from ultralytics import YOLO
-    model = YOLO(str(m_path))
-
-    # 1. Chạy Ultralytics Validation chính thức
-    logger.info(f"Đang chạy Ultralytics val trên split: {split}...")
-    box_p = box_r = box_map50 = box_map50_95 = 0.0
-    pose_p = pose_r = pose_map50 = pose_map50_95 = 0.0
-
-    try:
-        val_results = model.val(
-            data=str(yaml_p),
-            split=split,
-            device=device,
-            conf=conf_threshold,
-            plots=False,
-            verbose=False,
-        )
-        if hasattr(val_results, "box"):
-            box_p = float(val_results.box.p[0]) if len(val_results.box.p) > 0 else float(val_results.box.mp)
-            box_r = float(val_results.box.r[0]) if len(val_results.box.r) > 0 else float(val_results.box.mr)
-            box_map50 = float(val_results.box.map50)
-            box_map50_95 = float(val_results.box.map)
-
-        if hasattr(val_results, "pose") and val_results.pose is not None:
-            pose_p = float(val_results.pose.p[0]) if len(val_results.pose.p) > 0 else float(val_results.pose.mp)
-            pose_r = float(val_results.pose.r[0]) if len(val_results.pose.r) > 0 else float(val_results.pose.mr)
-            pose_map50 = float(val_results.pose.map50)
-            pose_map50_95 = float(val_results.pose.map)
-    except Exception as e:
-        logger.warning(f"Ultralytics val gặp lỗi (có thể do dataset chưa có ảnh): {e}")
-
-    # 2. Đánh giá chuyên sâu từng ảnh để tính PCK, CLE, và Full 4-Corner Rate
     ds_dir = yaml_p.parent
     img_split_dir = ds_dir / "images" / split
     lbl_split_dir = ds_dir / "labels" / split
+    img_files = (
+        [p for p in img_split_dir.iterdir() if p.is_file() and p.suffix.lower() in IMAGE_EXTENSIONS]
+        if img_split_dir.exists()
+        else []
+    )
+    if not img_files:
+        logger.error(f"BLOCKED: Không có ảnh đánh giá trong {img_split_dir}")
+        return {"status": "BLOCKED", "error": f"No images found in {img_split_dir}"}
 
-    if not img_split_dir.exists():
-        img_files = []
-    else:
-        img_files = [p for p in img_split_dir.iterdir() if p.is_file() and p.suffix.lower() in IMAGE_EXTENSIONS]
+    logger.info(f"Đang nạp mô hình YOLOv8-Pose: {m_path}")
+    from ultralytics import YOLO
+    import tempfile
+    import yaml
+
+    model = YOLO(str(m_path))
+
+    # Tạo bản sao YAML tạm với đường dẫn tuyệt đối để model.val() chạy đúng từ mọi CWD
+    cfg = yaml.safe_load(yaml_p.read_text(encoding="utf-8")) or {}
+    cfg["path"] = str(ds_dir.resolve())
+    tmp_yaml_path: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w", suffix=".yaml", delete=False, encoding="utf-8"
+        ) as tf:
+            yaml.safe_dump(cfg, tf, sort_keys=False, allow_unicode=True)
+            tmp_yaml_path = Path(tf.name)
+
+        # 1. Chạy Ultralytics Validation chính thức
+        logger.info(f"Đang chạy Ultralytics val trên split: {split}...")
+        box_p = box_r = box_map50 = box_map50_95 = 0.0
+        pose_p = pose_r = pose_map50 = pose_map50_95 = 0.0
+
+        try:
+            val_results = model.val(
+                data=str(tmp_yaml_path),
+                split=split,
+                device=device,
+                conf=conf_threshold,
+                plots=False,
+                verbose=False,
+            )
+            if hasattr(val_results, "box"):
+                box_p = float(val_results.box.p[0]) if len(val_results.box.p) > 0 else float(val_results.box.mp)
+                box_r = float(val_results.box.r[0]) if len(val_results.box.r) > 0 else float(val_results.box.mr)
+                box_map50 = float(val_results.box.map50)
+                box_map50_95 = float(val_results.box.map)
+
+            if hasattr(val_results, "pose") and val_results.pose is not None:
+                pose_p = float(val_results.pose.p[0]) if len(val_results.pose.p) > 0 else float(val_results.pose.mp)
+                pose_r = float(val_results.pose.r[0]) if len(val_results.pose.r) > 0 else float(val_results.pose.mr)
+                pose_map50 = float(val_results.pose.map50)
+                pose_map50_95 = float(val_results.pose.map)
+        except Exception as e:
+            logger.warning(f"Ultralytics val gặp lỗi (có thể do dataset chưa có ảnh): {e}")
+    finally:
+        if tmp_yaml_path and tmp_yaml_path.exists():
+            tmp_yaml_path.unlink(missing_ok=True)
+
+    # 2. Đánh giá chuyên sâu từng ảnh để tính PCK, CLE, và Full 4-Corner Rate
 
     latencies_ms: list[float] = []
     corner_pixel_errors: list[float] = []

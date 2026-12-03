@@ -1,0 +1,54 @@
+# =============================================================================
+# XLA — CCCD & GPLX Reader (YOLOv8n-Pose + EasyOCR + FastAPI + Flet)
+# requirements.txt — dùng chung cho Backend và Frontend
+#
+# Môi trường đã kiểm chứng: Windows 11 64-bit, Python 3.12.10, CPU-only.
+# Cài đặt:
+#   py -3.12 -m venv .venv
+#   .\.venv\Scripts\python.exe -m pip install --upgrade pip
+#   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+#   .\.venv\Scripts\python.exe -m pip check
+#
+# Ghi chú:
+#  * Chỉ khai báo các thư viện được mã nguồn import trực tiếp (Backend:
+#    cccd-reader-api-main/, Frontend: cccd-reader-fe-main/). Các phụ thuộc
+#    gián tiếp (scipy, scikit-image, pyclipper, shapely, ...) do pip tự giải quyết.
+#  * Không dùng `pip freeze` nguyên trạng để tránh kéo theo gói không liên quan
+#    (pyinstaller, cookiecutter, reportlab, paramiko, ...).
+# =============================================================================
+
+# --- PyTorch CPU (cần quy trình riêng) ---------------------------------------
+# Bản "+cpu" chỉ có trên chỉ mục PyTorch CPU. Dòng dưới cho phép pip tìm
+# torch/torchvision phiên bản "+cpu" mà không cần gõ thêm tham số.
+# Máy có GPU NVIDIA: xem README.md mục "Yêu cầu hệ thống" nếu muốn dùng CUDA
+# (dự án được kiểm thử và đo hiệu năng trên CPU).
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu
+torchvision==0.29.2+cpu
+
+# --- Mô hình và OCR -----------------------------------------------------------
+ultralytics==8.4.208        # YOLOv8n-Pose (kéo theo opencv-python, pyyaml, ...)
+easyocr==1.7.2              # OCR tiếng Việt + Anh (model tải về ~/.EasyOCR)
+
+# --- Xử lý ảnh / số học -------------------------------------------------------
+numpy==2.5.4
+opencv-python==5.0.0.93     # cv2 (easyocr kéo thêm opencv-python-headless; cả hai cùng module cv2, pip check vẫn sạch)
+pillow==13.0.0
+PyYAML==6.0.3
+
+# --- Backend FastAPI ----------------------------------------------------------
+fastapi==0.162.0
+uvicorn==0.54.0
+python-multipart==0.0.33    # bắt buộc cho UploadFile / Form
+pydantic==2.14.3
+
+# --- Frontend Flet Desktop ----------------------------------------------------
+flet==1.1.2
+flet-desktop==1.1.2         # runtime cửa sổ Windows
+flet-camera==1.1.2
+flet-permission-handler==1.1.2
+httpx==0.28.1               # client gọi /api/v2/upload; cũng dùng bởi fastapi TestClient
+
+# --- Tùy chọn (không cài mặc định) -------------------------------------------
+# Đóng gói file .exe bằng PyInstaller (CCCD_Reader.spec):
+#   pyinstaller==6.22.3

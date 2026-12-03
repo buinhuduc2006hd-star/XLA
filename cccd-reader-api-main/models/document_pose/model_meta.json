@@ -1,5 +1,5 @@
-{
-  "path": "C:\\Users\\bui nhu duc\\Downloads\\best.pt",
+﻿{
+  "path": "models/document_pose/best.pt",
   "size_bytes": 6400600,
   "sha256": "38682f68146e6734b0f147f2a93728dd8aea6eeb41a2f0c621358f7e6b8fc594",
   "task": "pose",

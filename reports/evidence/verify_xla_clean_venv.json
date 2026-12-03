@@ -1,0 +1,212 @@
+{
+  "python": "3.12.10",
+  "os": "Windows-11-10.0.26200-SP0",
+  "verdict": "PARTIAL (một số hạng mục BLOCKED/SKIP)",
+  "counts": {
+    "PASS": 31,
+    "FAIL": 0,
+    "SKIP": 2,
+    "BLOCKED": 0,
+    "WARN": 0
+  },
+  "results": [
+    {
+      "group": "A.Static",
+      "name": "Python version",
+      "status": "PASS",
+      "detail": "3.12.10"
+    },
+    {
+      "group": "A.Static",
+      "name": "Hệ điều hành",
+      "status": "PASS",
+      "detail": "Windows-11-10.0.26200-SP0"
+    },
+    {
+      "group": "A.Static",
+      "name": "Cấu trúc thư mục bắt buộc",
+      "status": "PASS",
+      "detail": "16 mục đủ"
+    },
+    {
+      "group": "A.Static",
+      "name": "Import dependencies",
+      "status": "PASS",
+      "detail": "16 module import được"
+    },
+    {
+      "group": "A.Static",
+      "name": "Cú pháp Python",
+      "status": "PASS",
+      "detail": "19 file"
+    },
+    {
+      "group": "A.Static",
+      "name": "Không hardcode đường dẫn cá nhân",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "A.Static",
+      "name": "Checkpoint best.pt tồn tại",
+      "status": "PASS",
+      "detail": "6400600 bytes, sha256=38682f68146e6734…"
+    },
+    {
+      "group": "A.Static",
+      "name": "Checkpoint là Pose 4 keypoints, lớp cccd/gplx",
+      "status": "PASS",
+      "detail": "task=pose, kpt_shape=[4, 3], names={0: 'cccd', 1: 'gplx'}"
+    },
+    {
+      "group": "A.Static",
+      "name": "Mô hình EasyOCR (craft, latin_g2)",
+      "status": "PASS",
+      "detail": "C:\\Users\\bui nhu duc\\.EasyOCR\\model"
+    },
+    {
+      "group": "B.Unit",
+      "name": "test_field_cleaner (OCR Field Cleaner)",
+      "status": "PASS",
+      "detail": "ran=31 passed=31 failed=0 errors=0 skipped=0 (0.019s)"
+    },
+    {
+      "group": "B.Unit",
+      "name": "test_cccd_extractor (CCCD extractor)",
+      "status": "PASS",
+      "detail": "ran=33 passed=33 failed=0 errors=0 skipped=0 (0.051s)"
+    },
+    {
+      "group": "B.Unit",
+      "name": "test_document_rectifier (Rectifier)",
+      "status": "PASS",
+      "detail": "ran=15 passed=15 failed=0 errors=0 skipped=0 (0.106s)"
+    },
+    {
+      "group": "B.Unit",
+      "name": "test_document_orientation (Orientation)",
+      "status": "PASS",
+      "detail": "ran=10 passed=10 failed=0 errors=0 skipped=0 (0.014s)"
+    },
+    {
+      "group": "B.Unit",
+      "name": "test_pose_pipeline (Pose pipeline)",
+      "status": "PASS",
+      "detail": "ran=18 passed=18 failed=0 errors=0 skipped=0 (3.014s)"
+    },
+    {
+      "group": "B.Unit",
+      "name": "test_roboflow_compatibility (Roboflow keypoint compat)",
+      "status": "PASS",
+      "detail": "ran=11 passed=11 failed=0 errors=0 skipped=0 (0.079s)"
+    },
+    {
+      "group": "B.Unit",
+      "name": "test_concurrency (Concurrency / InferencePool)",
+      "status": "PASS",
+      "detail": "ran=8 passed=8 failed=0 errors=0 skipped=0 (1.005s)"
+    },
+    {
+      "group": "C.Integration",
+      "name": "test_integration_v2 (Backend API v2 (ảnh thật))",
+      "status": "SKIP",
+      "detail": "ran=0 passed=0 failed=0 errors=0 skipped=1 (0.001s)"
+    },
+    {
+      "group": "C.Integration",
+      "name": "test_fastapi_pose_endpoint.py (/health + /api/v2/upload)",
+      "status": "PASS",
+      "detail": "[PASS]=3 [FAIL]=0 exit=0"
+    },
+    {
+      "group": "B.Unit",
+      "name": "test_frontend (Flet UI + tích hợp)",
+      "status": "PASS",
+      "detail": "ran=9 passed=8 failed=0 errors=0 skipped=1 (5.449s)"
+    },
+    {
+      "group": "C.API",
+      "name": "Khởi động Backend (uvicorn tạm thời)",
+      "status": "PASS",
+      "detail": "http://127.0.0.1:8765"
+    },
+    {
+      "group": "C.API",
+      "name": "GET /health",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "group": "C.API",
+      "name": "GET /docs",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "group": "C.API",
+      "name": "Đuôi file không hỗ trợ (.txt) → 400",
+      "status": "PASS",
+      "detail": "HTTP 400"
+    },
+    {
+      "group": "C.API",
+      "name": "File rỗng → 400",
+      "status": "PASS",
+      "detail": "HTTP 400"
+    },
+    {
+      "group": "C.API",
+      "name": "Magic bytes giả → 400",
+      "status": "PASS",
+      "detail": "HTTP 400"
+    },
+    {
+      "group": "C.API",
+      "name": "File >15MB → 413",
+      "status": "PASS",
+      "detail": "HTTP 413"
+    },
+    {
+      "group": "C.API",
+      "name": "Tham số mode không hợp lệ → 400/422",
+      "status": "PASS",
+      "detail": "HTTP 400"
+    },
+    {
+      "group": "D.E2E",
+      "name": "CCCD fast",
+      "status": "PASS",
+      "detail": "type=cccd pipeline=pose fields=8 extracted=7 valid=7 (17.8s)"
+    },
+    {
+      "group": "D.E2E",
+      "name": "CCCD accurate",
+      "status": "PASS",
+      "detail": "type=cccd pipeline=pose fields=8 extracted=8 valid=7 (42.7s)"
+    },
+    {
+      "group": "D.E2E",
+      "name": "GPLX fast",
+      "status": "PASS",
+      "detail": "type=gplx pipeline=pose fields=7 extracted=7 valid=7 (13.5s)"
+    },
+    {
+      "group": "D.E2E",
+      "name": "GPLX accurate",
+      "status": "PASS",
+      "detail": "type=gplx pipeline=pose fields=7 extracted=7 valid=7 (26.2s)"
+    },
+    {
+      "group": "D.Flet",
+      "name": "Khởi động Frontend Flet (12s)",
+      "status": "PASS",
+      "detail": "tiến trình chạy ổn định"
+    },
+    {
+      "group": "D.Flet",
+      "name": "Chỉnh sửa trường & sao chép JSON",
+      "status": "SKIP",
+      "detail": "cần thao tác thủ công trên cửa sổ; logic được phủ bởi test_frontend"
+    }
+  ]
+}

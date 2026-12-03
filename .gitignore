@@ -47,3 +47,18 @@ datasets/quarantine_pose/
 *.log
 CCCD_Reader.spec
 
+# --- Handover additions ---
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+.idea/
+.vscode/
+verify_xla_backend.log
+verify_xla_result.json
+.EasyOCR/
+# Du lieu ca nhan / ground truth (file da duoc Git theo doi truoc do van can 'git rm --cached' sau khi sao luu)
+cccd-reader-api-main/datasets/ground_truth_*.json
+cccd-reader-api-main/datasets/phase12*_evaluated.json
+cccd-reader-api-main/datasets/phase12*_baseline*.json
+# Checkpoint chi phan phoi thu cong
+cccd-reader-api-main/models/document_pose/best.pt
