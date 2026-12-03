@@ -60,5 +60,5 @@ verify_xla_result.json
 cccd-reader-api-main/datasets/ground_truth_*.json
 cccd-reader-api-main/datasets/phase12*_evaluated.json
 cccd-reader-api-main/datasets/phase12*_baseline*.json
-# Checkpoint chi phan phoi thu cong
-cccd-reader-api-main/models/document_pose/best.pt
+# Giu quy tac bo qua *.pt doi voi cac checkpoint khac, nhung cho phep theo doi rieng best.pt
+!cccd-reader-api-main/models/document_pose/best.pt

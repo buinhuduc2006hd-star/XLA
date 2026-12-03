@@ -25,7 +25,6 @@
 - Độ chính xác OCR chưa tuyệt đối, đặc biệt **họ tên, quê quán, nơi thường trú, địa chỉ** (xem `reports/chapter4_actual_results.md` nếu đã được sinh ra). Trường có cờ `needs_review=true` cần người dùng kiểm tra lại.
 - Tốc độ trên CPU: khoảng 15–35 giây/ảnh ở `fast`, 30–85 giây/ảnh ở `accurate` (đo trên CPU Intel 12th Gen, 16 luồng).
 - Backend chỉ xử lý **một yêu cầu suy luận tại một thời điểm** (`MAX_CONCURRENT_INFERENCE=1`) để tránh tràn RAM.
-- Checkpoint `best.pt` **không nằm trong Git** (bị `.gitignore` chặn) — xem mục 6.
 
 ---
 
@@ -78,7 +77,7 @@ XLA/
 ├── README.md                       # Tài liệu này
 ├── requirements.txt                # Dependency dùng chung (bản sao: requirement.txt)
 ├── requirement.txt                 # Bản sao requirements.txt theo tên giảng viên yêu cầu
-├── verify_xla.py                   # Công cụ kiểm tra bàn giao (xem mục 10)
+├── verify_xla.py                   # Công cụ kiểm tra bàn giao (xem mục 9)
 ├── XLA_HANDOVER_TEST_REPORT.md     # Báo cáo nghiệm thu bàn giao
 ├── AGENTS.md / XLA_COORDINATION.md # Quy tắc và nhật ký điều phối phát triển
 ├── CCCD_Reader.spec                # Cấu hình PyInstaller (tùy chọn, đóng gói .exe)
@@ -86,7 +85,7 @@ XLA/
 │   ├── main.py                     # Ứng dụng FastAPI, /api/v2/upload
 │   ├── schemas.py                  # Pydantic: DocumentV2Response, ErrorResponse
 │   ├── services/                   # Toàn bộ logic xử lý (pose, rectify, orientation, ROI, OCR, cleaner)
-│   ├── models/document_pose/       # best.pt (đặt tay, không có trong Git) và model_meta.json
+│   ├── models/document_pose/       # best.pt (tích hợp sẵn trong repo) và model_meta.json
 │   ├── datasets/                   # card_pose.yaml, tập dữ liệu Pose, ground truth (xem lưu ý riêng tư)
 │   ├── scripts/                    # Script huấn luyện/đánh giá (scripts/pose) và chẩn đoán
 │   ├── tests/                      # Unit test + test tích hợp (unittest)
@@ -117,15 +116,19 @@ Các thư mục `.venv`, `build`, `dist`, `runs`, `debug_output` là sản phẩ
 | Checkpoint | `best.pt` (YOLOv8n-Pose, 2 lớp `cccd`/`gplx`, `kpt_shape=[4,3]`, ≈ 6,1 MB) |
 | EasyOCR | `craft_mlt_25k.pth` và `latin_g2.pth` trong `%USERPROFILE%\.EasyOCR\model` |
 
-**Mô hình EasyOCR.** Ở lần chạy đầu EasyOCR tự tải mô hình vào `%USERPROFILE%\.EasyOCR`. Nếu máy không có Internet hoặc không có quyền ghi vào thư mục này, hãy sao chép sẵn hai file `.pth` ở trên vào `<thư mục>\model` rồi trỏ tới thư mục đó:
+**Checkpoint YOLOv8n-Pose đã được tích hợp sẵn tại `cccd-reader-api-main/models/document_pose/best.pt`. Người sử dụng không cần tải hoặc cấu hình mô hình thủ công.**
+
+**Mô hình EasyOCR.** Ở lần chạy đầu EasyOCR tự tải mô hình vào `%USERPROFILE%\.EasyOCR`. Nếu máy không có Internet hoặc không có quyền ghi vào thư mục này, hãy sao chép sẵn hai file `.pth` ở trên vào `<thư mục>\model` rồi trỏ biến môi trường tới thư mục đó (lệnh dưới là một dòng riêng trong PowerShell):
 
 ```powershell
-$env:EASYOCR_MODULE_PATH = "D:\easyocr_cache"   # thư mục chứa model\craft_mlt_25k.pth và model\latin_g2.pth
+$env:EASYOCR_MODULE_PATH = "D:\easyocr_cache"
 ```
 
 ---
 
 ## 5. Hướng dẫn cài đặt
+
+Mỗi dòng dưới đây là một lệnh PowerShell riêng, chạy tuần tự từ thư mục cha (không ghép nhiều lệnh vào cùng một dòng):
 
 ```powershell
 git clone https://github.com/buinhuduc2006hd-star/XLA.git
@@ -143,28 +146,7 @@ py -3.12 -m venv .venv
 
 ---
 
-## 6. Cấu hình checkpoint
-
-Mã nguồn tìm `best.pt` theo thứ tự (xem `services/document_pose_detector.py` và `main.py`):
-
-1. Biến môi trường `POSE_MODEL_PATH`.
-2. `cccd-reader-api-main\models\document_pose\best.pt` (**đường dẫn mặc định**).
-
-```powershell
-# Cách 1: đặt file vào đường dẫn mặc định
-Copy-Item "D:\duong\dan\best.pt" "cccd-reader-api-main\models\document_pose\best.pt"
-
-# Cách 2: trỏ biến môi trường
-$env:POSE_MODEL_PATH = "D:\duong\dan\best.pt"
-```
-
-Checkpoint mà tài liệu này được kiểm chứng: `task=pose`, lớp `{0: cccd, 1: gplx}`, `kpt_shape=[4,3]`, 6 400 600 byte, SHA256 `38682f68146e6734b0f147f2a93728dd8aea6eeb41a2f0c621358f7e6b8fc594` (tham chiếu trong `models/document_pose/model_meta.json`). Kiểm tra: `Get-FileHash cccd-reader-api-main\models\document_pose\best.pt -Algorithm SHA256`.
-
-**Nếu chưa có checkpoint:** file này do nhóm tác giả huấn luyện (Colab, notebook trong `notebooks/`) và **không được đưa lên GitHub**. Hãy xin file từ tác giả hoặc huấn luyện lại bằng `cccd-reader-api-main/scripts/pose/train_pose.py` trên dữ liệu được phép sử dụng. **Không** thay bằng `yolov8n-pose.pt` pretrained: mô hình đó không có lớp `cccd/gplx` và không dự đoán 4 góc thẻ, hệ thống sẽ không chạy đúng. Khi thiếu checkpoint, Backend vẫn khởi động nhưng `/api/v2/upload` trả **HTTP 503 `POSE_MODEL_NOT_FOUND`**.
-
----
-
-## 7. Khởi chạy Backend
+## 6. Khởi chạy Backend
 
 ```powershell
 .\.venv\Scripts\python.exe -m uvicorn main:app --app-dir cccd-reader-api-main --host 127.0.0.1 --port 8000
@@ -195,7 +177,7 @@ Biến môi trường tùy chọn:
 
 ---
 
-## 8. Khởi chạy Frontend
+## 7. Khởi chạy Frontend
 
 Mở cửa sổ PowerShell thứ hai (Backend vẫn chạy ở cửa sổ đầu):
 
@@ -207,7 +189,7 @@ Trỏ Frontend tới Backend ở máy khác: đặt `$env:CCCD_API_URL = "http:/
 
 ---
 
-## 9. Hướng dẫn sử dụng
+## 8. Hướng dẫn sử dụng
 
 1. Bấm **Chọn ảnh** và chọn ảnh CCCD/GPLX (có nút **Chụp ảnh** nếu thiết bị hỗ trợ camera).
 2. Chọn **Loại giấy tờ**: `Auto Detect` (tự phát hiện) hoặc chỉ định `CCCD`/`GPLX`. Nếu chọn sai loại, API trả lỗi `DOCUMENT_TYPE_MISMATCH` (422).
@@ -221,39 +203,41 @@ Trỏ Frontend tới Backend ở máy khác: đặt `$env:CCCD_API_URL = "http:/
 
 ---
 
-## 10. Hướng dẫn kiểm thử
+## 9. Hướng dẫn kiểm thử
 
-### 10.1. Công cụ kiểm tra tổng hợp `verify_xla.py`
+### 9.1. Công cụ kiểm tra tổng hợp `verify_xla.py`
+
+Mỗi dòng dưới đây là một lệnh độc lập (lần lượt: kiểm tra tĩnh nhanh; kiểm tra đầy đủ; kiểm tra kèm accurate & GUI smoke):
 
 ```powershell
-.\.venv\Scripts\python.exe verify_xla.py                 # kiểm tra tĩnh nhanh: Python, import, checkpoint, thư mục, cú pháp
-.\.venv\Scripts\python.exe verify_xla.py --full          # + unit, integration, khởi động Backend tạm thời, kiểm thử API lỗi, E2E (fast)
+.\.venv\Scripts\python.exe verify_xla.py
+.\.venv\Scripts\python.exe verify_xla.py --full
 .\.venv\Scripts\python.exe verify_xla.py --full --e2e-accurate --gui-smoke --json-out reports/evidence/verify_xla.json
 ```
 
-Script in bảng `PASS/FAIL/SKIP/BLOCKED/WARN` và trạng thái `READY / PARTIAL / BLOCKED / NOT READY`. Ảnh E2E lấy từ `cccd-reader-api-main/datasets/document_pose/images/test` nếu có; thiếu ảnh hoặc checkpoint thì E2E ghi `BLOCKED`, không báo PASS giả. Script **không in nội dung trường OCR**.
+Script in bảng `PASS/FAIL/SKIP/BLOCKED/WARN` và trạng thái `READY / PARTIAL / BLOCKED / NOT READY`. Ảnh E2E lấy từ `cccd-reader-api-main/datasets/document_pose/images/test` nếu có; thiếu ảnh thì E2E ghi `BLOCKED`, không báo PASS giả. Script **không in nội dung trường OCR**.
 
-### 10.2. Chạy từng bộ test
+### 9.2. Chạy từng bộ test
 
-Chạy trong thư mục Backend (các test dùng import tương đối theo gốc Backend):
+Chạy tuần tự trong thư mục Backend (mỗi dòng là một lệnh riêng):
 
 ```powershell
 Set-Location cccd-reader-api-main
-..\.venv\Scripts\python.exe -m unittest tests.test_field_cleaner          # Field Cleaner / validator (offline)
-..\.venv\Scripts\python.exe -m unittest tests.test_cccd_extractor         # CCCD extractor (offline)
-..\.venv\Scripts\python.exe -m unittest tests.test_document_rectifier     # Perspective Transform (offline)
-..\.venv\Scripts\python.exe -m unittest tests.test_document_orientation   # Orientation
-..\.venv\Scripts\python.exe -m unittest tests.test_pose_pipeline          # Pose pipeline + API (mock model)
-..\.venv\Scripts\python.exe -m unittest tests.test_roboflow_compatibility # Quy ước 4 keypoint
-..\.venv\Scripts\python.exe -m unittest tests.test_concurrency            # Concurrency
-..\.venv\Scripts\python.exe -m unittest tests.test_integration_v2         # Tích hợp mô hình thật
+..\.venv\Scripts\python.exe -m unittest tests.test_field_cleaner
+..\.venv\Scripts\python.exe -m unittest tests.test_cccd_extractor
+..\.venv\Scripts\python.exe -m unittest tests.test_document_rectifier
+..\.venv\Scripts\python.exe -m unittest tests.test_document_orientation
+..\.venv\Scripts\python.exe -m unittest tests.test_pose_pipeline
+..\.venv\Scripts\python.exe -m unittest tests.test_roboflow_compatibility
+..\.venv\Scripts\python.exe -m unittest tests.test_concurrency
+..\.venv\Scripts\python.exe -m unittest tests.test_integration_v2
 Set-Location ..
 ```
 
 | Nhóm | Lệnh | Cần checkpoint | Cần Backend chạy | Ghi chú |
 |---|---|---|---|---|
 | Unit offline | `test_field_cleaner`, `test_cccd_extractor`, `test_document_rectifier`, `test_roboflow_compatibility`, `test_concurrency` | Không | Không | Chạy được ngay sau khi cài thư viện |
-| Orientation / Pose pipeline | `test_document_orientation`, `test_pose_pipeline` | Không (dùng mô hình giả) | Không | Cần EasyOCR nạp được (xem mục 11) |
+| Orientation / Pose pipeline | `test_document_orientation`, `test_pose_pipeline` | Không (dùng mô hình giả) | Không | Cần EasyOCR nạp được (xem mục 10) |
 | Frontend | `.\.venv\Scripts\python.exe cccd-reader-fe-main/test_frontend.py` | Không (một ca tích hợp có thể bị skip) | Không (dùng TestClient) | Phủ giao diện, sao chép JSON, thông báo lỗi |
 | Backend API integration | `test_integration_v2` | **Có** + ảnh mẫu | Không (TestClient) | Tự `skip` nếu thiếu ảnh mẫu |
 | End-to-End HTTP | `.\.venv\Scripts\python.exe cccd-reader-api-main/scripts/test_fastapi_pose_endpoint.py` | **Có** + ảnh mẫu | Không (TestClient) | Gọi `/health` và `/api/v2/upload` CCCD & GPLX |
@@ -269,11 +253,11 @@ Set-Location ..
 
 ---
 
-## 11. Troubleshooting
+## 10. Troubleshooting
 
 | Hiện tượng | Nguyên nhân / cách xử lý |
 |---|---|
-| `POSE_MODEL_NOT_FOUND` (HTTP 503) / log "checkpoint not found" | Chưa có `best.pt`. Làm theo mục 6 (đặt đúng đường dẫn hoặc `POSE_MODEL_PATH`). Chạy `verify_xla.py` để kiểm tra |
+| `POSE_MODEL_NOT_FOUND` (HTTP 503) / log "checkpoint not found" | Thiếu file `cccd-reader-api-main\models\document_pose\best.pt`. Kiểm tra lại tính đầy đủ của repository vừa clone/tải (hoặc kiểm tra biến `POSE_MODEL_PATH` nếu có đặt) và chạy `verify_xla.py` |
 | `ModuleNotFoundError: torch/ultralytics/...` | Chưa kích hoạt đúng venv hoặc chưa cài. Dùng `.\.venv\Scripts\python.exe -m pip install -r requirements.txt`. Nhớ gọi Python của `.venv` |
 | `torch` cài bản CUDA/quá nặng | Cài lại: `.\.venv\Scripts\python.exe -m pip install -r requirements.txt` (đã có `--extra-index-url` CPU) |
 | EasyOCR: `PermissionError ... .EasyOCR\model` hoặc không tải được model | Cấp quyền ghi vào `%USERPROFILE%\.EasyOCR`, hoặc đặt `EASYOCR_MODULE_PATH` tới thư mục có sẵn `model\craft_mlt_25k.pth`, `model\latin_g2.pth`; kiểm tra kết nối Internet lần đầu |
@@ -289,7 +273,9 @@ Set-Location ..
 
 ---
 
-## 12. Đóng gói `.exe` (tùy chọn)
+## 11. Đóng gói `.exe` (tùy chọn)
+
+Mỗi dòng dưới đây là một lệnh riêng:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install pyinstaller==6.22.3
@@ -297,4 +283,4 @@ Set-Location cccd-reader-fe-main
 ..\.venv\Scripts\flet.exe pack main.py -n "CCCD_Reader" -D --distpath "..\dist" -y
 ```
 
-Bản `.exe` chỉ là **Frontend**; Backend vẫn cần được chạy riêng như mục 7.
+Bản `.exe` chỉ là **Frontend**; Backend vẫn cần được chạy riêng như mục 6.
